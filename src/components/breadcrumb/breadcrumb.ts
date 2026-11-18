@@ -8,7 +8,7 @@ import {
   slash1,
   slash,
   icons,
-} from '../../icons';
+} from '../../../icons';
 
 export type BreadcrumbType = 'Default' | 'Overflow' | 'last item';
 export type BreadcrumbState =
@@ -181,19 +181,19 @@ export class BreadcrumbItem extends HTMLElement {
       currentType === 'last item'
         ? 'cg-breadcrumb__item--last-item'
         : currentType === 'Overflow'
-        ? 'cg-breadcrumb__item--overflow'
-        : 'cg-breadcrumb__item--default';
+          ? 'cg-breadcrumb__item--overflow'
+          : 'cg-breadcrumb__item--default';
 
     const stateClass =
       currentState === 'Hover'
         ? 'cg-breadcrumb__item--hover'
         : currentState === 'Focused'
-        ? 'cg-breadcrumb__item--focused'
-        : currentState === 'Pressed'
-        ? 'cg-breadcrumb__item--pressed'
-        : currentState === 'Disabled'
-        ? 'cg-breadcrumb__item--disabled'
-        : '';
+          ? 'cg-breadcrumb__item--focused'
+          : currentState === 'Pressed'
+            ? 'cg-breadcrumb__item--pressed'
+            : currentState === 'Disabled'
+              ? 'cg-breadcrumb__item--disabled'
+              : '';
 
     const disabledAttr = currentState === 'Disabled' ? 'disabled aria-disabled="true"' : '';
     const ariaCurrentAttr = currentType === 'last item' ? 'aria-current="page"' : '';

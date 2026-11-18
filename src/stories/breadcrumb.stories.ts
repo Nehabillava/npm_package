@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import '../components/breadcrumb';
+import '../components/breadcrumb/breadcrumb';
 
 interface BreadcrumbArgs {
   type: 'Default' | 'Overflow' | 'last item';
@@ -120,23 +120,23 @@ export const ItemMatrix: Story = {
             <tr>
               <th style="padding: var(--cg-space-100); font-size: var(--cg-font-size-200); color: var(--cg-color-text-subtle); font-weight: var(--cg-font-weight-medium);"></th>
               ${states.map(
-                (st) => html`
+      (st) => html`
                   <th style="padding: var(--cg-space-100); font-size: var(--cg-font-size-200); color: var(--cg-color-text-subtle); font-weight: var(--cg-font-weight-medium);">
                     ${st}
                   </th>
                 `
-              )}
+    )}
             </tr>
           </thead>
           <tbody>
             ${types.map(
-              (tp) => html`
+      (tp) => html`
                 <tr>
                   <td style="padding: var(--cg-space-100); font-size: var(--cg-font-size-200); color: var(--cg-color-text-subtle); font-weight: var(--cg-font-weight-medium); white-space: nowrap;">
                     ${tp}
                   </td>
                   ${states.map(
-                    (st) => html`
+        (st) => html`
                       <td style="padding: var(--cg-space-100); vertical-align: middle;">
                         <breadcrumb-item
                           type=${tp}
@@ -149,10 +149,10 @@ export const ItemMatrix: Story = {
                         ></breadcrumb-item>
                       </td>
                     `
-                  )}
+      )}
                 </tr>
               `
-            )}
+    )}
           </tbody>
         </table>
       </div>
