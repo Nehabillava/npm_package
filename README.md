@@ -27,8 +27,9 @@ npm_package/
     tokens.ts
   src/
     components/
-      breadcrumb.ts    component (custom element)
-      breadcrumb.css   component styles
+      breadcrumb/
+        breadcrumb.ts    component (custom element)
+        breadcrumb.css   component styles
     stories/
       breadcrumb.stories.ts   Storybook stories
   tokens.json          design tokens exported from Figma (Tokens Studio)
@@ -38,23 +39,23 @@ npm_package/
   tsconfig.json
 Adding a component
 
-Each component is exactly three files, named after the component:
+Each component is a folder with two files, plus one story file:
 
-src/components/<name>.ts
-src/components/<name>.css
+src/components/<name>/<name>.ts
+src/components/<name>/<name>.css
 src/stories/<name>.stories.ts
 
-Use src/components/breadcrumb.* and src/stories/breadcrumb.stories.ts as the reference for structure and style.
+Use src/components/breadcrumb/ and src/stories/breadcrumb.stories.ts as the reference for structure and style.
 
 Rules
 TypeScript only, plain Web Components. No React, Lit or other libraries. Do not add dependencies.
 Tag names come from the Figma component name, lowercase with hyphens (for example breadcrumb-item). Every tag must contain a hyphen. Tell the owner your tag names so two components never define the same tag.
 Match Figma exactly. Use Figma's property names, variant values and defaults. Build every variant and state that exists in Figma, and nothing that is not.
 Tokens only. Use var(--cg-...) variables from tokens/tokens.css. The variable name is the Figma variable path with / replaced by - and the --cg- prefix (color/text/default becomes --cg-color-text-default). No hex values, no hardcoded px values, no --cg-palette-* variables.
-Icons are imported from icons/index.ts (import { chevronRight } from '../../icons'). Do not paste raw SVG and do not add icon files yourself.
-Styles live in the component's .css file and are imported with import styles from './<name>.css?inline'.
+Icons are imported from icons/index.ts. From src/components/<name>/<name>.ts the path is three levels up: import { chevronRight } from '../../../icons'. Do not paste raw SVG and do not add icon files yourself.
+Styles live in the component's .css file, in the same folder, and are imported with import styles from './<name>.css?inline'.
+Stories import the component with import '../components/<name>/<name>', use Storybook's web-components format, and show every Figma variant and state.
 Do not edit package.json, tsconfig.json, .storybook/, tokens/, icons/ or the build scripts. If something there needs to change, ask the owner.
-Stories use Storybook's web-components format and show every Figma variant and state.
 Scripts
 Command	What it does	Who runs it
 npm run storybook	Start Storybook locally	Everyone
@@ -68,13 +69,15 @@ Daily workflow
 bash
 git pull                       # get the latest before you start
 # ...build your component, check it in Storybook...
-git status                     # only YOUR three files should be listed
+git status                     # only YOUR component files should be listed
 git add src
 git commit -m "add <name> component"
 git pull
 git push
 
 If git status shows any other file (especially package.json), do not commit it. Undo it with git checkout <file> and ask the owner.
+
+If git push is rejected, run git pull --no-rebase and then push again. If a merge editor opens, save and close it (in Vim: press Esc, type :wq, press Enter).
 
 Before you push
 [ ] npm run storybook starts with no errors and every story renders
