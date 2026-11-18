@@ -16,6 +16,24 @@ const isPxToken = (t) =>
     PX_GROUPS.includes(t.path[0]) ||
     (t.path[0] === 'font' && ['size', 'line-height', 'letter-spacing'].includes(t.path[1]));
 
+// Variable name = the Figma "Web" code syntax, e.g. "var(--cg-color-brand-primary)" -> "cg-color-brand-primary".
+// (Style Dictionary's css/variables format adds the leading "--" itself.)
+// Tokens without a code syntax (elevations, gradients, generated font styles) fall back to the token path.
+const CODE_SYNTAX_RE = /^var\(\s*--([\w-]+)\s*\)$/;
+StyleDictionary.registerTransform({
+    name: 'cg/name',
+    type: 'name',
+    transform: (t) => {
+        const web = t.$extensions?.['com.figma.codeSyntax']?.Web;
+        if (web === undefined) return [PREFIX, ...t.path].join('-').toLowerCase();
+        const m = String(web).trim().match(CODE_SYNTAX_RE);
+        if (!m) throw new Error(`${t.path.join('.')}: codeSyntax.Web must look like "var(--${PREFIX}-...)", got "${web}"`);
+        if (!m[1].startsWith(`${PREFIX}-`))
+            throw new Error(`${t.path.join('.')}: codeSyntax.Web "${web}" does not start with --${PREFIX}-`);
+        return m[1];
+    },
+});
+
 StyleDictionary.registerTransform({
     name: 'cg/px',
     type: 'value',
@@ -39,7 +57,7 @@ StyleDictionary.registerTransformGroup({
         'ts/color/modifiers',
         'ts/color/css/hexrgba',
         'attribute/cti',
-        'name/kebab',
+        'cg/name',
         'cg/px',
         'cg/fontFamily',
     ],
@@ -177,7 +195,14 @@ async function cssVars(tokens, filter) {
     const vars = new Map();
     for (const line of file.output.split('\n')) {
         const m = line.match(/^\s*(--[\w-]+):\s*(.+?);(?:\s*\/\*.*\*\/)?\s*$/); // ignore trailing comments
-        if (m) vars.set(m[1], m[2]);
+        if (m) {
+            // two tokens with the same code syntax would silently overwrite each other
+            if (vars.has(m[1])) {
+                console.error(`\nDUPLICATE VARIABLE NAME: ${m[1]} is produced by more than one token (check codeSyntax.Web in tokens.json).`);
+                process.exit(1);
+            }
+            vars.set(m[1], m[2]);
+        }
     }
     return vars;
 }
