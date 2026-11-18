@@ -1,0 +1,166 @@
+/* Breadcrumb Styles - BEM syntax matching Figma component specs exactly */
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Breadcrumb Item (.cg-breadcrumb__item)
+   ========================================================================== */
+
+.cg-breadcrumb__item {
+  --item-fg: var(--cg-color-text-default);
+  --item-icon: var(--cg-color-icon-default);
+  /* chevron / slash separator keeps its own color, so it does not change on hover */
+  --item-separator: var(--cg-color-icon-default);
+  --item-border-color: transparent;
+  --item-border-width: var(--cg-border-width-none);
+  --item-radius: var(--cg-radius-sm);
+  --item-gap: var(--cg-space-100);
+  --item-padding: var(--cg-space-50) var(--cg-space-100);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--item-gap);
+  padding: var(--item-padding);
+  border: var(--item-border-width) solid var(--item-border-color);
+  border-radius: var(--item-radius);
+  color: var(--item-fg);
+  font-family: var(--cg-font-family-primary);
+  font-size: var(--cg-font-size-300);
+  line-height: var(--cg-font-line-height-500);
+  font-weight: var(--cg-font-weight-regular);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+  user-select: none;
+}
+
+/* Hover State: label = color/brand/secondary, leading icon = color/icon/accent */
+.cg-breadcrumb__item:hover,
+.cg-breadcrumb__item.cg-breadcrumb__item--hover {
+  --item-fg: var(--cg-color-brand-secondary);
+  --item-icon: var(--cg-color-icon-accent);
+}
+
+/* Focused State: border around WHOLE item including chevron, with Figma radius */
+.cg-breadcrumb__item:focus-visible,
+.cg-breadcrumb__item.cg-breadcrumb__item--focused {
+  --item-border-color: var(--cg-color-brand-secondary);
+  --item-border-width: var(--cg-border-width-thick);
+  --item-radius: var(--cg-radius-sm);
+}
+
+/* Pressed State */
+.cg-breadcrumb__item:active,
+.cg-breadcrumb__item.cg-breadcrumb__item--pressed {
+  --item-fg: var(--cg-color-brand-primary);
+  --item-icon: var(--cg-color-icon-brand);
+}
+
+/* Disabled State */
+.cg-breadcrumb__item:disabled,
+.cg-breadcrumb__item[disabled],
+.cg-breadcrumb__item.cg-breadcrumb__item--disabled {
+  --item-fg: var(--cg-color-disabled-fg);
+  --item-icon: var(--cg-color-disabled-fg);
+  --item-separator: var(--cg-color-disabled-fg);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Type: last item (disabled look, no chevron) */
+.cg-breadcrumb__item.cg-breadcrumb__item--last-item {
+  --item-fg: var(--cg-color-disabled-fg);
+  --item-icon: var(--cg-color-disabled-fg);
+  --item-separator: var(--cg-color-disabled-fg);
+  cursor: default;
+  pointer-events: none;
+}
+
+.cg-breadcrumb__item.cg-breadcrumb__item--last-item .cg-breadcrumb__separator {
+  display: none;
+}
+
+/* Type: Overflow */
+.cg-breadcrumb__item.cg-breadcrumb__item--overflow .cg-breadcrumb__leading-icon {
+  display: none;
+}
+
+/* ==========================================================================
+   Internal Elements (.cg-breadcrumb__leading-icon, __label, __separator)
+   ========================================================================== */
+
+.cg-breadcrumb__leading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cg-space-400);
+  height: var(--cg-space-400);
+  color: var(--item-icon);
+  flex-shrink: 0;
+}
+
+.cg-breadcrumb__leading-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cg-breadcrumb__label {
+  display: inline-block;
+  color: var(--item-fg);
+  white-space: nowrap;
+}
+
+.cg-breadcrumb__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cg-space-400);
+  height: var(--cg-space-400);
+  color: var(--item-separator);
+  flex-shrink: 0;
+}
+
+.cg-breadcrumb__separator svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Breadcrumb Group (.cg-breadcrumb-group)
+   ========================================================================== */
+
+breadcrumb-group,
+:host(breadcrumb-group) {
+  display: block;
+  box-sizing: border-box;
+}
+
+.cg-breadcrumb-group {
+  display: block;
+  box-sizing: border-box;
+}
+
+.cg-breadcrumb-group__nav {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.cg-breadcrumb-group__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: var(--cg-space-0);
+  padding: var(--cg-space-0);
+  gap: var(--cg-space-150);
+  box-sizing: border-box;
+}
