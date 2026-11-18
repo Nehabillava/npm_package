@@ -8,7 +8,7 @@
       "DOM",
       "DOM.Iterable"
     ],
-    "rootDir": "./src",
+    //"rootDir": "./src",
     "outDir": "./dist",
     "declaration": true,
     "declarationMap": true,
