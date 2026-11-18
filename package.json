@@ -1,29 +1,34 @@
 {
   "name": "npm_package",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "tokens": "node build-token.js",
+    "icons": "node build-icons.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "storybook": "^10.6.7",
-    "@storybook/web-components-vite": "^10.6.7",
     "@chromatic-com/storybook": "latest",
-    "@storybook/addon-vitest": "^10.6.7",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
-    "lit": "latest",
-    "vitest": "latest",
+    "@storybook/addon-vitest": "^10.6.7",
+    "@storybook/web-components-vite": "^10.6.7",
+    "@tokens-studio/sd-transforms": "^2.0.3",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
-    "playwright": "latest"
+    "lit": "latest",
+    "playwright": "latest",
+    "storybook": "^10.6.7",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "latest"
   }
 }

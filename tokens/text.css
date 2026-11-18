@@ -1,0 +1,137 @@
+/* @cg/tokens: text styles generated from tokens.json. Do not edit by hand.
+   Use as: <h1 class="cg-text-heading-1">. Import tokens.css first. */
+
+.cg-text-hero {
+  font-family: var(--cg-typography-hero-font-family);
+  font-weight: var(--cg-typography-hero-font-weight);
+  font-style: var(--cg-typography-hero-font-style);
+  font-size: var(--cg-typography-hero-font-size);
+  line-height: var(--cg-typography-hero-line-height);
+  letter-spacing: var(--cg-typography-hero-letter-spacing);
+}
+
+.cg-text-sub-hero {
+  font-family: var(--cg-typography-sub-hero-font-family);
+  font-weight: var(--cg-typography-sub-hero-font-weight);
+  font-style: var(--cg-typography-sub-hero-font-style);
+  font-size: var(--cg-typography-sub-hero-font-size);
+  line-height: var(--cg-typography-sub-hero-line-height);
+  letter-spacing: var(--cg-typography-sub-hero-letter-spacing);
+}
+
+.cg-text-heading-1 {
+  font-family: var(--cg-typography-heading-1-font-family);
+  font-weight: var(--cg-typography-heading-1-font-weight);
+  font-style: var(--cg-typography-heading-1-font-style);
+  font-size: var(--cg-typography-heading-1-font-size);
+  line-height: var(--cg-typography-heading-1-line-height);
+  letter-spacing: var(--cg-typography-heading-1-letter-spacing);
+}
+
+.cg-text-heading-2 {
+  font-family: var(--cg-typography-heading-2-font-family);
+  font-weight: var(--cg-typography-heading-2-font-weight);
+  font-style: var(--cg-typography-heading-2-font-style);
+  font-size: var(--cg-typography-heading-2-font-size);
+  line-height: var(--cg-typography-heading-2-line-height);
+  letter-spacing: var(--cg-typography-heading-2-letter-spacing);
+}
+
+.cg-text-heading-3 {
+  font-family: var(--cg-typography-heading-3-font-family);
+  font-weight: var(--cg-typography-heading-3-font-weight);
+  font-style: var(--cg-typography-heading-3-font-style);
+  font-size: var(--cg-typography-heading-3-font-size);
+  line-height: var(--cg-typography-heading-3-line-height);
+  letter-spacing: var(--cg-typography-heading-3-letter-spacing);
+}
+
+.cg-text-body-lg {
+  font-family: var(--cg-typography-body-lg-font-family);
+  font-weight: var(--cg-typography-body-lg-font-weight);
+  font-style: var(--cg-typography-body-lg-font-style);
+  font-size: var(--cg-typography-body-lg-font-size);
+  line-height: var(--cg-typography-body-lg-line-height);
+  letter-spacing: var(--cg-typography-body-lg-letter-spacing);
+}
+
+.cg-text-body-md {
+  font-family: var(--cg-typography-body-md-font-family);
+  font-weight: var(--cg-typography-body-md-font-weight);
+  font-style: var(--cg-typography-body-md-font-style);
+  font-size: var(--cg-typography-body-md-font-size);
+  line-height: var(--cg-typography-body-md-line-height);
+  letter-spacing: var(--cg-typography-body-md-letter-spacing);
+}
+
+.cg-text-body-sm {
+  font-family: var(--cg-typography-body-sm-font-family);
+  font-weight: var(--cg-typography-body-sm-font-weight);
+  font-style: var(--cg-typography-body-sm-font-style);
+  font-size: var(--cg-typography-body-sm-font-size);
+  line-height: var(--cg-typography-body-sm-line-height);
+  letter-spacing: var(--cg-typography-body-sm-letter-spacing);
+}
+
+.cg-text-label-sm {
+  font-family: var(--cg-typography-label-sm-font-family);
+  font-weight: var(--cg-typography-label-sm-font-weight);
+  font-style: var(--cg-typography-label-sm-font-style);
+  font-size: var(--cg-typography-label-sm-font-size);
+  line-height: var(--cg-typography-label-sm-line-height);
+  letter-spacing: var(--cg-typography-label-sm-letter-spacing);
+}
+
+.cg-text-title-lg {
+  font-family: var(--cg-typography-title-lg-font-family);
+  font-weight: var(--cg-typography-title-lg-font-weight);
+  font-style: var(--cg-typography-title-lg-font-style);
+  font-size: var(--cg-typography-title-lg-font-size);
+  line-height: var(--cg-typography-title-lg-line-height);
+  letter-spacing: var(--cg-typography-title-lg-letter-spacing);
+}
+
+.cg-text-title-md {
+  font-family: var(--cg-typography-title-md-font-family);
+  font-weight: var(--cg-typography-title-md-font-weight);
+  font-style: var(--cg-typography-title-md-font-style);
+  font-size: var(--cg-typography-title-md-font-size);
+  line-height: var(--cg-typography-title-md-line-height);
+  letter-spacing: var(--cg-typography-title-md-letter-spacing);
+}
+
+.cg-text-title-sm {
+  font-family: var(--cg-typography-title-sm-font-family);
+  font-weight: var(--cg-typography-title-sm-font-weight);
+  font-style: var(--cg-typography-title-sm-font-style);
+  font-size: var(--cg-typography-title-sm-font-size);
+  line-height: var(--cg-typography-title-sm-line-height);
+  letter-spacing: var(--cg-typography-title-sm-letter-spacing);
+}
+
+.cg-text-label-md {
+  font-family: var(--cg-typography-label-md-font-family);
+  font-weight: var(--cg-typography-label-md-font-weight);
+  font-style: var(--cg-typography-label-md-font-style);
+  font-size: var(--cg-typography-label-md-font-size);
+  line-height: var(--cg-typography-label-md-line-height);
+  letter-spacing: var(--cg-typography-label-md-letter-spacing);
+}
+
+.cg-text-label-lg {
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-weight: var(--cg-typography-label-lg-font-weight);
+  font-style: var(--cg-typography-label-lg-font-style);
+  font-size: var(--cg-typography-label-lg-font-size);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+}
+
+.cg-text-quote {
+  font-family: var(--cg-typography-quote-font-family);
+  font-weight: var(--cg-typography-quote-font-weight);
+  font-style: var(--cg-typography-quote-font-style);
+  font-size: var(--cg-typography-quote-font-size);
+  line-height: var(--cg-typography-quote-line-height);
+  letter-spacing: var(--cg-typography-quote-letter-spacing);
+}
