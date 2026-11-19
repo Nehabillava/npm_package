@@ -219,7 +219,7 @@ export const InteractionStates: Story = {
 
         <!-- Selected States Group -->
         <div style="display: flex; flex-direction: column; gap: var(--cg-space-200);">
-          <h4 style="margin: 0; font-size: var(--cg-font-size-250); color: var(--cg-color-brand-primary); font-weight: var(--cg-font-weight-semibold);">
+          <h4 style="margin: 0; font-size: var(--cg-font-size-200); color: var(--cg-color-brand-primary); font-weight: var(--cg-font-weight-semibold);">
             Selected States (Enabled / On)
           </h4>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cg-space-250);">
@@ -259,7 +259,7 @@ export const InteractionStates: Story = {
 
         <!-- Unselected States Group -->
         <div style="display: flex; flex-direction: column; gap: var(--cg-space-200);">
-          <h4 style="margin: 0; font-size: var(--cg-font-size-250); color: var(--cg-color-text-strong); font-weight: var(--cg-font-weight-semibold);">
+          <h4 style="margin: 0; font-size: var(--cg-font-size-200); color: var(--cg-color-text-strong); font-weight: var(--cg-font-weight-semibold);">
             Unselected States (Disabled / Off)
           </h4>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cg-space-250);">
@@ -318,7 +318,7 @@ export const InteractiveWorkflow: Story = {
         <!-- Setting 1 -->
         <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--cg-space-150) 0; border-bottom: var(--cg-border-width-thin) solid var(--cg-color-border-divider);">
           <div style="display: flex; flex-direction: column; gap: var(--cg-space-50);">
-            <span style="font-size: var(--cg-font-size-250); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-text-heading);">
+            <span style="font-size: var(--cg-font-size-200); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-text-heading);">
               Email Notifications (Without Icon)
             </span>
             <span style="font-size: var(--cg-font-size-150); color: var(--cg-color-text-subtle);">
@@ -331,7 +331,7 @@ export const InteractiveWorkflow: Story = {
         <!-- Setting 2 -->
         <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--cg-space-150) 0; border-bottom: var(--cg-border-width-thin) solid var(--cg-color-border-divider);">
           <div style="display: flex; flex-direction: column; gap: var(--cg-space-50);">
-            <span style="font-size: var(--cg-font-size-250); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-text-heading);">
+            <span style="font-size: var(--cg-font-size-200); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-text-heading);">
               Auto-sync Data (With Icon)
             </span>
             <span style="font-size: var(--cg-font-size-150); color: var(--cg-color-text-subtle);">
@@ -344,7 +344,7 @@ export const InteractiveWorkflow: Story = {
         <!-- Setting 3 -->
         <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--cg-space-150) 0;">
           <div style="display: flex; flex-direction: column; gap: var(--cg-space-50);">
-            <span style="font-size: var(--cg-font-size-250); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-disabled-fg);">
+            <span style="font-size: var(--cg-font-size-200); font-weight: var(--cg-font-weight-medium); color: var(--cg-color-disabled-fg);">
               Two-Factor Authentication (Disabled)
             </span>
             <span style="font-size: var(--cg-font-size-150); color: var(--cg-color-disabled-fg);">

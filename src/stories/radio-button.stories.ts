@@ -36,14 +36,14 @@ The Radio Button component is a fully functional, reusable selection control for
   - \`Disabled\` (Muted disabled palette, non-interactive)
 
 ### Design Token Integration
-- Brand Primary: \`var(--cg-color-brand-primary, #252562)\`
-- Brand Secondary / Focus: \`var(--cg-color-brand-secondary, #0059e7)\`
-- Brand On Primary: \`var(--cg-color-brand-on-primary, #f5f5f6)\`
-- Border Strong: \`var(--cg-color-border-strong, #6b7280)\`
-- Disabled Background: \`var(--cg-color-disabled-bg, #d1d5db)\`
-- Disabled Foreground: \`var(--cg-color-disabled-fg, #9ca3af)\`
-- Surface Background: \`var(--cg-color-bg-surface, #ffffff)\`
-- Surface Subtle: \`var(--cg-color-bg-surface-subtle, #f8f8f8)\`
+- Brand Primary: \`var(--cg-color-brand-primary)\`
+- Brand Secondary / Focus: \`var(--cg-color-brand-secondary)\`
+- Brand On Primary: \`var(--cg-color-brand-on-primary)\`
+- Border Strong: \`var(--cg-color-border-strong)\`
+- Disabled Background: \`var(--cg-color-disabled-bg)\`
+- Disabled Foreground: \`var(--cg-color-disabled-fg)\`
+- Surface Background: \`var(--cg-color-bg-surface)\`
+- Surface Subtle: \`var(--cg-color-bg-surface-subtle)\`
         `,
       },
     },
@@ -94,21 +94,21 @@ type Story = StoryObj<RadioButtonArgs>;
 export const Playground: Story = {
   render: (args) => html`
     <div style="
-      font-family: var(--cg-font-family-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+      font-family: var(--cg-font-family-primary);
       display: flex;
       flex-direction: column;
-      gap: var(--cg-space-400, 16px);
+      gap: var(--cg-space-400);
       max-width: 500px;
-      padding: var(--cg-space-300, 12px);
+      padding: var(--cg-space-300);
     ">
       <div style="
         display: flex;
         align-items: center;
-        gap: var(--cg-space-400, 16px);
-        padding: var(--cg-space-600, 24px);
-        background-color: var(--cg-color-bg-surface, #ffffff);
-        border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-        border-radius: var(--cg-radius-md, 8px);
+        gap: var(--cg-space-400);
+        padding: var(--cg-space-600);
+        background-color: var(--cg-color-bg-surface);
+        border: 1px solid var(--cg-color-border-subtle);
+        border-radius: var(--cg-radius-md);
         min-height: 80px;
       ">
         <cg-radio-button
@@ -129,9 +129,9 @@ export const Playground: Story = {
         <span
           id="playground-radio-status"
           style="
-            font-size: var(--cg-font-size-200, 12px);
-            font-weight: var(--cg-font-weight-medium, 500);
-            color: var(--cg-color-text-subtle, #6b7280);
+            font-size: var(--cg-font-size-200);
+            font-weight: var(--cg-font-weight-medium);
+            color: var(--cg-color-text-subtle);
           "
         >
           Status: ${args.selected ? 'Selected' : 'Unselected'}
@@ -157,16 +157,16 @@ export const InteractionStates: Story = {
 
     return html`
       <div style="
-        font-family: var(--cg-font-family-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+        font-family: var(--cg-font-family-primary);
         display: flex;
         flex-direction: column;
-        gap: var(--cg-space-600, 24px);
+        gap: var(--cg-space-600);
       ">
         <div>
-          <h3 style="margin: 0 0 var(--cg-space-100, 4px); font-size: var(--cg-font-size-400, 16px); color: var(--cg-color-text-primary, #111827);">
+          <h3 style="margin: 0 0 var(--cg-space-100); font-size: var(--cg-font-size-400); color: var(--cg-color-text-primary);">
             Radio Button Design Matrix (Node 6571:175)
           </h3>
-          <p style="margin: 0; font-size: var(--cg-font-size-200, 12px); color: var(--cg-color-text-subtle, #6b7280);">
+          <p style="margin: 0; font-size: var(--cg-font-size-200); color: var(--cg-color-text-subtle);">
             Inspectable 2 Types × 5 States matching Figma specifications 1:1.
           </p>
         </div>
@@ -175,19 +175,19 @@ export const InteractionStates: Story = {
         <div style="
           display: flex;
           flex-direction: column;
-          gap: var(--cg-space-300, 12px);
-          padding: var(--cg-space-400, 16px);
-          background-color: var(--cg-color-bg-surface, #ffffff);
-          border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-          border-radius: var(--cg-radius-md, 8px);
+          gap: var(--cg-space-300);
+          padding: var(--cg-space-400);
+          background-color: var(--cg-color-bg-surface);
+          border: 1px solid var(--cg-color-border-subtle);
+          border-radius: var(--cg-radius-md);
         ">
-          <h4 style="margin: 0; font-size: var(--cg-font-size-300, 14px); color: var(--cg-color-text-primary, #111827);">
+          <h4 style="margin: 0; font-size: var(--cg-font-size-300); color: var(--cg-color-text-primary);">
             Type: Selected
           </h4>
           <div style="
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: var(--cg-space-300, 12px);
+            gap: var(--cg-space-300);
           ">
             ${states.map(
               (st) => html`
@@ -195,13 +195,13 @@ export const InteractionStates: Story = {
                   display: flex;
                   flex-direction: column;
                   align-items: center;
-                  gap: var(--cg-space-200, 8px);
-                  padding: var(--cg-space-300, 12px);
-                  background-color: var(--cg-color-bg-subtle, #f9fafb);
-                  border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-                  border-radius: var(--cg-radius-sm, 6px);
+                  gap: var(--cg-space-200);
+                  padding: var(--cg-space-300);
+                  background-color: var(--cg-color-bg-subtle);
+                  border: 1px solid var(--cg-color-border-subtle);
+                  border-radius: var(--cg-radius-sm);
                 ">
-                  <span style="font-size: 11px; font-weight: 600; color: var(--cg-color-text-subtle, #4b5563);">${st}</span>
+                  <span style="font-size: 11px; font-weight: 600; color: var(--cg-color-text-subtle);">${st}</span>
                   <div style="
                     display: flex;
                     align-items: center;
@@ -226,19 +226,19 @@ export const InteractionStates: Story = {
         <div style="
           display: flex;
           flex-direction: column;
-          gap: var(--cg-space-300, 12px);
-          padding: var(--cg-space-400, 16px);
-          background-color: var(--cg-color-bg-surface, #ffffff);
-          border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-          border-radius: var(--cg-radius-md, 8px);
+          gap: var(--cg-space-300);
+          padding: var(--cg-space-400);
+          background-color: var(--cg-color-bg-surface);
+          border: 1px solid var(--cg-color-border-subtle);
+          border-radius: var(--cg-radius-md);
         ">
-          <h4 style="margin: 0; font-size: var(--cg-font-size-300, 14px); color: var(--cg-color-text-primary, #111827);">
+          <h4 style="margin: 0; font-size: var(--cg-font-size-300); color: var(--cg-color-text-primary);">
             Type: Unselected
           </h4>
           <div style="
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: var(--cg-space-300, 12px);
+            gap: var(--cg-space-300);
           ">
             ${states.map(
               (st) => html`
@@ -246,13 +246,13 @@ export const InteractionStates: Story = {
                   display: flex;
                   flex-direction: column;
                   align-items: center;
-                  gap: var(--cg-space-200, 8px);
-                  padding: var(--cg-space-300, 12px);
-                  background-color: var(--cg-color-bg-subtle, #f9fafb);
-                  border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-                  border-radius: var(--cg-radius-sm, 6px);
+                  gap: var(--cg-space-200);
+                  padding: var(--cg-space-300);
+                  background-color: var(--cg-color-bg-subtle);
+                  border: 1px solid var(--cg-color-border-subtle);
+                  border-radius: var(--cg-radius-sm);
                 ">
-                  <span style="font-size: 11px; font-weight: 600; color: var(--cg-color-text-subtle, #4b5563);">${st}</span>
+                  <span style="font-size: 11px; font-weight: 600; color: var(--cg-color-text-subtle);">${st}</span>
                   <div style="
                     display: flex;
                     align-items: center;
@@ -285,21 +285,21 @@ export const RadioGroupWorkflow: Story = {
   render: () => {
     return html`
       <div style="
-        font-family: var(--cg-font-family-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+        font-family: var(--cg-font-family-primary);
         display: flex;
         flex-direction: column;
-        gap: var(--cg-space-400, 16px);
+        gap: var(--cg-space-400);
         max-width: 480px;
-        padding: var(--cg-space-400, 16px);
-        background-color: var(--cg-color-bg-surface, #ffffff);
-        border: 1px solid var(--cg-color-border-subtle, #e5e7eb);
-        border-radius: var(--cg-radius-md, 8px);
+        padding: var(--cg-space-400);
+        background-color: var(--cg-color-bg-surface);
+        border: 1px solid var(--cg-color-border-subtle);
+        border-radius: var(--cg-radius-md);
       ">
         <div>
-          <h4 style="margin: 0 0 var(--cg-space-100, 4px); font-size: var(--cg-font-size-300, 14px); color: var(--cg-color-text-primary, #111827);">
+          <h4 style="margin: 0 0 var(--cg-space-100); font-size: var(--cg-font-size-300); color: var(--cg-color-text-primary);">
             Subscription Plan (Interactive Group)
           </h4>
-          <p style="margin: 0; font-size: var(--cg-font-size-200, 12px); color: var(--cg-color-text-subtle, #6b7280);">
+          <p style="margin: 0; font-size: var(--cg-font-size-200); color: var(--cg-color-text-subtle);">
             Click to select an option, or use Tab + Arrow keys to navigate mutually exclusive options.
           </p>
         </div>
@@ -307,7 +307,7 @@ export const RadioGroupWorkflow: Story = {
         <div
           role="radiogroup"
           aria-label="Subscription Plan"
-          style="display: flex; flex-direction: column; gap: var(--cg-space-300, 12px);"
+          style="display: flex; flex-direction: column; gap: var(--cg-space-300);"
           @change=${(e: Event) => {
             const customEvent = e as CustomEvent;
             const output = document.getElementById('selected-plan-output');
@@ -344,13 +344,13 @@ export const RadioGroupWorkflow: Story = {
         </div>
 
         <div style="
-          padding: var(--cg-space-200, 8px) var(--cg-space-300, 12px);
-          background-color: var(--cg-color-bg-subtle, #f9fafb);
-          border-radius: var(--cg-radius-sm, 6px);
-          font-size: var(--cg-font-size-200, 12px);
-          color: var(--cg-color-text-subtle, #4b5563);
+          padding: var(--cg-space-200) var(--cg-space-300);
+          background-color: var(--cg-color-bg-subtle);
+          border-radius: var(--cg-radius-sm);
+          font-size: var(--cg-font-size-200);
+          color: var(--cg-color-text-subtle);
         ">
-          <span id="selected-plan-output" style="font-weight: 500; color: var(--cg-color-brand-primary, #252562);">
+          <span id="selected-plan-output" style="font-weight: 500; color: var(--cg-color-brand-primary);">
             Selected Plan: Starter
           </span>
         </div>

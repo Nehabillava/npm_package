@@ -11,10 +11,10 @@
    ========================================================================== */
 
 .cg-breadcrumb__item {
-  --item-fg: var(--cg-color-text-default);
-  --item-icon: var(--cg-color-icon-default);
+  --item-fg: var(--cg-color-text);
+  --item-icon: var(--cg-color-icon);
   /* chevron / slash separator keeps its own color, so it does not change on hover */
-  --item-separator: var(--cg-color-icon-default);
+  --item-separator: var(--cg-color-icon);
   --item-border-color: transparent;
   --item-border-width: var(--cg-border-width-none);
   --item-radius: var(--cg-radius-sm);

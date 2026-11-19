@@ -4,9 +4,9 @@
   justify-content: center;
   vertical-align: middle;
   line-height: 0;
-  width: var(--cg-icon-size, 24px);
-  height: var(--cg-icon-size, 24px);
-  color: var(--cg-color-icon, currentColor);
+  width: 24px;
+  height: 24px;
+  color: var(--cg-color-icon);
   box-sizing: border-box;
   flex-shrink: 0;
   pointer-events: none;
@@ -16,24 +16,24 @@
 :host([size="16"]),
 :host([size="16x16"]),
 :host([size="16*16"]) {
-  width: var(--cg-icon-size, 16px);
-  height: var(--cg-icon-size, 16px);
+  width: 16px;
+  height: 16px;
 }
 
 /* 24 x 24 size variant (default) */
 :host([size="24"]),
 :host([size="24x24"]),
 :host([size="24*24"]) {
-  width: var(--cg-icon-size, 24px);
-  height: var(--cg-icon-size, 24px);
+  width: 24px;
+  height: 24px;
 }
 
 /* 32 x 32 size variant */
 :host([size="32"]),
 :host([size="32x32"]),
 :host([size="32*32"]) {
-  width: var(--cg-icon-size, 32px);
-  height: var(--cg-icon-size, 32px);
+  width: 32px;
+  height: 32px;
 }
 
 svg {

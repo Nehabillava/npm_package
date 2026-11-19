@@ -1,0 +1,146 @@
+:host {
+  display: inline-flex;
+  box-sizing: border-box;
+}
+
+:host([orientation="vertical"]) {
+  display: flex;
+  flex-direction: column;
+}
+
+:host([disabled]),
+:host([states="Disabled"]) {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Base Checkbox Group Item container matching Figma node 6477:458 */
+.cg-checkbox-group-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-100);
+  position: relative;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cg-checkbox-group-item--disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Checkbox component wrapper */
+.cg-checkbox-group__checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+/* Label text matching text/label-lg */
+.cg-checkbox-group__label {
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-weight: var(--cg-typography-label-lg-font-weight);
+  font-size: var(--cg-typography-label-lg-font-size);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+  color: var(--cg-color-text-strongest);
+  white-space: nowrap;
+  word-break: break-word;
+  transition: color 0.15s ease;
+}
+
+.cg-checkbox-group-item--disabled .cg-checkbox-group__label {
+  color: var(--cg-color-disabled-fg);
+}
+
+/* Group Container (when holding multiple items or options) */
+.cg-checkbox-group-container {
+  display: flex;
+  box-sizing: border-box;
+}
+
+.cg-checkbox-group-container--horizontal {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--cg-space-400);
+  flex-wrap: wrap;
+}
+
+.cg-checkbox-group-container--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cg-space-300);
+}
+
+/* Optional Group Legend / Title */
+.cg-checkbox-group__legend {
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-weight: var(--cg-typography-label-lg-font-weight);
+  font-size: var(--cg-typography-label-lg-font-size);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+  color: var(--cg-color-text-strongest);
+  margin-bottom: var(--cg-space-200);
+}
+
+/* ==========================================================================
+   Figma Component Set Frame (matches Node 6477:458 presentation 1:1)
+   ========================================================================== */
+.cg-checkbox-group-frame {
+  display: inline-flex;
+  flex-direction: column;
+  width: fit-content;
+  box-sizing: border-box;
+}
+
+.cg-checkbox-group-frame__title {
+  margin: 0 0 var(--cg-space-600) 0;
+  font-family: var(--cg-font-family-primary);
+  font-size: var(--cg-font-size-700);
+  font-weight: var(--cg-font-weight-bold);
+  color: var(--cg-color-text-strongest);
+  line-height: var(--cg-font-line-height-900);
+}
+
+.cg-checkbox-group-frame__headers {
+  display: grid;
+  grid-template-columns: repeat(3, 140px);
+  margin-bottom: var(--cg-space-400);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.cg-checkbox-group-frame__header {
+  font-family: var(--cg-font-family-primary);
+  font-size: var(--cg-font-size-300);
+  font-weight: var(--cg-font-weight-medium);
+  color: var(--cg-color-text);
+  line-height: var(--cg-font-line-height-400);
+}
+
+.cg-checkbox-group-frame__box {
+  display: grid;
+  grid-template-columns: repeat(3, 140px);
+  border: var(--cg-border-width-medium) dashed var(--cg-color-brand-primary-subtle);
+  border-radius: var(--cg-radius-md);
+  box-sizing: border-box;
+  background-color: var(--cg-color-bg-surface);
+}
+
+.cg-checkbox-group-frame__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cg-space-400) var(--cg-space-200);
+  min-height: 67px;
+  box-sizing: border-box;
+}
+
+.cg-checkbox-group-frame__cell:not(:first-child) {
+  border-left: var(--cg-border-width-medium) dashed var(--cg-color-brand-primary-subtle);
+}

@@ -13,19 +13,19 @@
 .cg-radio-wrapper {
   display: inline-flex;
   align-items: center;
-  gap: var(--cg-space-200, 8px);
+  gap: var(--cg-space-200);
   cursor: pointer;
   user-select: none;
-  font-family: var(--cg-font-family-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
-  font-size: var(--cg-font-size-300, 14px);
-  color: var(--cg-color-text-primary, #111827);
+  font-family: var(--cg-font-family-primary);
+  font-size: var(--cg-font-size-300);
+  color: var(--cg-color-text);
   box-sizing: border-box;
   position: relative;
 }
 
 .cg-radio-wrapper--disabled {
   cursor: not-allowed;
-  color: var(--cg-color-disabled-fg, #9ca3af);
+  color: var(--cg-color-disabled-fg);
   pointer-events: none;
 }
 
@@ -59,7 +59,7 @@
   left: 0;
   width: 24px;
   height: 24px;
-  border-radius: var(--cg-radius-full, 9999px);
+  border-radius: var(--cg-radius-full);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.15s ease, background-color 0.15s ease;
@@ -70,7 +70,7 @@
   position: relative;
   width: 18px;
   height: 18px;
-  border-radius: var(--cg-radius-full, 9999px);
+  border-radius: var(--cg-radius-full);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -83,8 +83,8 @@
 .cg-radio__dot {
   width: 8px;
   height: 8px;
-  border-radius: var(--cg-radius-full, 9999px);
-  background-color: var(--cg-color-icon-on-fill, #ffffff);
+  border-radius: var(--cg-radius-full);
+  background-color: var(--cg-color-icon-on-fill);
   box-sizing: border-box;
   opacity: 0;
   transform: scale(0);
@@ -103,8 +103,8 @@
 
 /* 1. Unselected Default */
 .cg-radio--unselected .cg-radio__container {
-  background-color: var(--cg-color-bg-surface, #ffffff);
-  border: 1px solid var(--cg-color-border-strong, #6b7280);
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
 }
 
 .cg-radio--unselected .cg-radio__dot {
@@ -116,39 +116,39 @@
 .cg-radio-wrapper:hover .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--unselected.cg-radio--hovered .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-color-bg-surface-subtle, #f8f8f8);
+  background-color: var(--cg-color-bg-surface-subtle);
 }
 
 .cg-radio-wrapper:hover .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--unselected.cg-radio--hovered .cg-radio__container {
-  background-color: var(--cg-color-bg-surface, #ffffff);
-  border: 1px solid var(--cg-color-border-strong, #6b7280);
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
 }
 
 /* 3. Unselected Focused */
-.cg-radio__native:focus-visible + .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio__native:focus-visible+.cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--unselected.cg-radio--focused .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-palette-neutral-300, #d1d5db);
+  background-color: var(--cg-palette-neutral-300);
 }
 
-.cg-radio__native:focus-visible + .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio__native:focus-visible+.cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--unselected.cg-radio--focused .cg-radio__container {
-  background-color: var(--cg-color-bg-surface, #ffffff);
-  border: 1px solid var(--cg-color-border-strong, #6b7280);
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
 }
 
 /* 4. Unselected Pressed */
 .cg-radio-wrapper:active .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--unselected.cg-radio--pressed .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-color-bg-surface-subtle, #f8f8f8);
+  background-color: var(--cg-color-bg-surface-subtle);
 }
 
 .cg-radio-wrapper:active .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--unselected.cg-radio--pressed .cg-radio__container {
-  background-color: var(--cg-color-bg-surface, #ffffff);
-  border: 1px solid var(--cg-palette-neutral-600, #4b5563);
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-palette-neutral-600);
 }
 
 /* 5. Unselected Disabled */
@@ -157,8 +157,8 @@
 }
 
 .cg-radio--unselected.cg-radio--disabled .cg-radio__container {
-  background-color: var(--cg-color-disabled-bg, #d1d5db);
-  border: 1px solid var(--cg-color-disabled-fg, #9ca3af);
+  background-color: var(--cg-color-disabled-bg);
+  border: var(--cg-border-width-thin) solid var(--cg-color-disabled-fg);
 }
 
 /* ==========================================================================
@@ -167,39 +167,39 @@
 
 /* 6. Selected Default */
 .cg-radio--selected .cg-radio__container {
-  background-color: var(--cg-color-brand-primary, #252562);
+  background-color: var(--cg-color-brand-primary);
   border: none;
 }
 
 .cg-radio--selected .cg-radio__dot {
   opacity: 1;
   transform: scale(1);
-  background-color: var(--cg-color-icon-on-fill, #ffffff);
+  background-color: var(--cg-color-icon-on-fill);
 }
 
 /* 7. Selected Hovered */
 .cg-radio-wrapper:hover .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--selected.cg-radio--hovered .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-color-brand-on-primary, #f5f5f6);
+  background-color: var(--cg-color-brand-on-primary);
 }
 
 .cg-radio-wrapper:hover .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--selected.cg-radio--hovered .cg-radio__container {
-  background-color: var(--cg-palette-primary-600, #0d0d4a);
+  background-color: var(--cg-palette-primary-600);
   border: none;
 }
 
 /* 8. Selected Focused */
-.cg-radio__native:focus-visible + .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio__native:focus-visible+.cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--selected.cg-radio--focused .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-color-brand-secondary, #0059e7);
+  background-color: var(--cg-color-brand-secondary);
 }
 
-.cg-radio__native:focus-visible + .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio__native:focus-visible+.cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--selected.cg-radio--focused .cg-radio__container {
-  background-color: var(--cg-color-brand-primary, #252562);
+  background-color: var(--cg-color-brand-primary);
   border: none;
 }
 
@@ -207,12 +207,12 @@
 .cg-radio-wrapper:active .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
 .cg-radio--selected.cg-radio--pressed .cg-radio__state-layer {
   opacity: 1;
-  background-color: var(--cg-color-brand-on-primary, #f5f5f6);
+  background-color: var(--cg-color-brand-on-primary);
 }
 
 .cg-radio-wrapper:active .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
 .cg-radio--selected.cg-radio--pressed .cg-radio__container {
-  background-color: var(--cg-palette-primary-400, #525283);
+  background-color: var(--cg-palette-primary-400);
   border: none;
 }
 
@@ -222,12 +222,12 @@
 }
 
 .cg-radio--selected.cg-radio--disabled .cg-radio__container {
-  background-color: var(--cg-color-disabled-fg, #9ca3af);
+  background-color: var(--cg-color-disabled-fg);
   border: none;
 }
 
 .cg-radio--selected.cg-radio--disabled .cg-radio__dot {
   opacity: 1;
   transform: scale(1);
-  background-color: var(--cg-color-icon-on-fill, #ffffff);
+  background-color: var(--cg-color-icon-on-fill);
 }

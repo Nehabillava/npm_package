@@ -1,0 +1,340 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+:host([disabled]),
+:host([states="Disabled"]) {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cg-checkbox-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-200);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--cg-font-family-primary);
+  font-size: var(--cg-font-size-300);
+  color: var(--cg-color-text);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.cg-checkbox-wrapper--disabled {
+  cursor: not-allowed;
+  color: var(--cg-color-disabled-fg);
+  pointer-events: none;
+}
+
+/* Hidden native checkbox input for accessibility, keyboard navigation, and form participation */
+.cg-checkbox__native {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* 24px x 24px outer checkbox boundary matching Figma */
+.cg-checkbox {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* 24px rounded state layer (halo) for hover, focus, and pressed states */
+.cg-checkbox__state-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--cg-radius-xs);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+/* 18px x 18px container box */
+.cg-checkbox__container {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--cg-radius-xs);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 16px icon wrapper inside container */
+.cg-checkbox__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  line-height: 0;
+  color: var(--cg-color-icon-on-fill);
+}
+
+.cg-checkbox__icon cg-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+/* Optional label text */
+.cg-checkbox__label {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   UNSELECTED TYPE
+   ========================================================================== */
+
+/* 1. Unselected Default */
+.cg-checkbox--unselected .cg-checkbox__container {
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
+}
+
+.cg-checkbox--unselected .cg-checkbox__icon {
+  display: none;
+}
+
+/* 2. Unselected Hovered */
+.cg-checkbox-wrapper:hover .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--unselected.cg-checkbox--hovered .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-bg-surface-subtle);
+}
+
+.cg-checkbox-wrapper:hover .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--unselected.cg-checkbox--hovered .cg-checkbox__container {
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
+}
+
+/* 3. Unselected Focused */
+.cg-checkbox__native:focus-visible + .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--unselected.cg-checkbox--focused .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-palette-neutral-300);
+}
+
+.cg-checkbox__native:focus-visible + .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--unselected.cg-checkbox--focused .cg-checkbox__container {
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-color-border-strong);
+}
+
+/* 4. Unselected Pressed */
+.cg-checkbox-wrapper:active .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--unselected.cg-checkbox--pressed .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-bg-surface-subtle);
+}
+
+.cg-checkbox-wrapper:active .cg-checkbox--unselected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--unselected.cg-checkbox--pressed .cg-checkbox__container {
+  background-color: var(--cg-color-bg-surface);
+  border: var(--cg-border-width-thin) solid var(--cg-palette-neutral-600);
+}
+
+/* 5. Unselected Disabled */
+.cg-checkbox--unselected.cg-checkbox--disabled .cg-checkbox__state-layer {
+  opacity: 0;
+}
+
+.cg-checkbox--unselected.cg-checkbox--disabled .cg-checkbox__container {
+  background-color: var(--cg-color-disabled-bg);
+  border: var(--cg-border-width-thin) solid var(--cg-color-disabled-fg);
+}
+
+/* ==========================================================================
+   SELECTED TYPE
+   ========================================================================== */
+
+/* 6. Selected Default */
+.cg-checkbox--selected .cg-checkbox__container {
+  background-color: var(--cg-color-brand-primary);
+  border: none;
+}
+
+.cg-checkbox--selected .cg-checkbox__icon,
+.cg-checkbox--selected .cg-checkbox__icon cg-icon {
+  display: flex;
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 7. Selected Hovered */
+.cg-checkbox-wrapper:hover .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--selected.cg-checkbox--hovered .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary);
+}
+
+.cg-checkbox-wrapper:hover .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--selected.cg-checkbox--hovered .cg-checkbox__container {
+  background-color: var(--cg-palette-primary-600);
+  border: none;
+}
+
+.cg-checkbox--selected.cg-checkbox--hovered .cg-checkbox__icon,
+.cg-checkbox--selected.cg-checkbox--hovered .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 8. Selected Focused */
+.cg-checkbox__native:focus-visible + .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--selected.cg-checkbox--focused .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-secondary);
+}
+
+.cg-checkbox__native:focus-visible + .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--selected.cg-checkbox--focused .cg-checkbox__container {
+  background-color: var(--cg-color-brand-primary);
+  border: none;
+}
+
+.cg-checkbox--selected.cg-checkbox--focused .cg-checkbox__icon,
+.cg-checkbox--selected.cg-checkbox--focused .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 9. Selected Pressed */
+.cg-checkbox-wrapper:active .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--selected.cg-checkbox--pressed .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary);
+}
+
+.cg-checkbox-wrapper:active .cg-checkbox--selected:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--selected.cg-checkbox--pressed .cg-checkbox__container {
+  background-color: var(--cg-palette-primary-400);
+  border: none;
+}
+
+.cg-checkbox--selected.cg-checkbox--pressed .cg-checkbox__icon,
+.cg-checkbox--selected.cg-checkbox--pressed .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 10. Selected Disabled */
+.cg-checkbox--selected.cg-checkbox--disabled .cg-checkbox__state-layer {
+  opacity: 0;
+}
+
+.cg-checkbox--selected.cg-checkbox--disabled .cg-checkbox__container {
+  background-color: var(--cg-color-disabled-bg);
+  border: none;
+}
+
+.cg-checkbox--selected.cg-checkbox--disabled .cg-checkbox__icon,
+.cg-checkbox--selected.cg-checkbox--disabled .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* ==========================================================================
+   INTERMEDIATE / INDETERMINATE TYPE
+   ========================================================================== */
+
+/* 11. Intermediate Default */
+.cg-checkbox--intermediate .cg-checkbox__container {
+  background-color: var(--cg-color-brand-primary);
+  border: none;
+}
+
+.cg-checkbox--intermediate .cg-checkbox__icon,
+.cg-checkbox--intermediate .cg-checkbox__icon cg-icon {
+  display: flex;
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 12. Intermediate Hovered */
+.cg-checkbox-wrapper:hover .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--intermediate.cg-checkbox--hovered .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary);
+}
+
+.cg-checkbox-wrapper:hover .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--intermediate.cg-checkbox--hovered .cg-checkbox__container {
+  background-color: var(--cg-palette-primary-600);
+  border: none;
+}
+
+.cg-checkbox--intermediate.cg-checkbox--hovered .cg-checkbox__icon,
+.cg-checkbox--intermediate.cg-checkbox--hovered .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 13. Intermediate Focused */
+.cg-checkbox__native:focus-visible + .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--intermediate.cg-checkbox--focused .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-secondary);
+}
+
+.cg-checkbox__native:focus-visible + .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--intermediate.cg-checkbox--focused .cg-checkbox__container {
+  background-color: var(--cg-color-brand-primary);
+  border: none;
+}
+
+.cg-checkbox--intermediate.cg-checkbox--focused .cg-checkbox__icon,
+.cg-checkbox--intermediate.cg-checkbox--focused .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 14. Intermediate Pressed */
+.cg-checkbox-wrapper:active .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__state-layer,
+.cg-checkbox--intermediate.cg-checkbox--pressed .cg-checkbox__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary);
+}
+
+.cg-checkbox-wrapper:active .cg-checkbox--intermediate:not(.cg-checkbox--disabled) .cg-checkbox__container,
+.cg-checkbox--intermediate.cg-checkbox--pressed .cg-checkbox__container {
+  background-color: var(--cg-palette-primary-400);
+  border: none;
+}
+
+.cg-checkbox--intermediate.cg-checkbox--pressed .cg-checkbox__icon,
+.cg-checkbox--intermediate.cg-checkbox--pressed .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-icon-on-fill);
+}
+
+/* 15. Intermediate Disabled */
+.cg-checkbox--intermediate.cg-checkbox--disabled .cg-checkbox__state-layer {
+  opacity: 0;
+}
+
+.cg-checkbox--intermediate.cg-checkbox--disabled .cg-checkbox__container {
+  background-color: var(--cg-color-disabled-bg);
+  border: none;
+}
+
+.cg-checkbox--intermediate.cg-checkbox--disabled .cg-checkbox__icon,
+.cg-checkbox--intermediate.cg-checkbox--disabled .cg-checkbox__icon cg-icon {
+  color: var(--cg-color-disabled-fg);
+}

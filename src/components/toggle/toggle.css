@@ -28,7 +28,7 @@
   --cg-toggle-track-radius: var(--cg-radius-full);
 
   /* Track background token */
-  --cg-toggle-track-bg: var(--cg-color-border-control, var(--cg-palette-neutral-300));
+  --cg-toggle-track-bg: var(--cg-color-border-control);
 
   /* Thumb dimensions & tokens */
   --cg-toggle-thumb-bg: var(--cg-color-fixed-white);
@@ -38,7 +38,7 @@
 
   /* Halo (ripple) dimensions & tokens */
   --cg-toggle-halo-size: 32px;
-  --cg-toggle-halo-color: var(--cg-color-border-strong, var(--cg-palette-neutral-500));
+  --cg-toggle-halo-color: var(--cg-color-border-strong);
   --cg-toggle-halo-opacity: 0;
 
   /* Icon dimensions & tokens */
@@ -51,8 +51,8 @@
   box-sizing: border-box;
   border: none;
   background: transparent;
-  padding: var(--cg-space-0);
-  margin: var(--cg-space-0);
+  padding: 0;
+  margin: 0;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -93,10 +93,10 @@
   box-sizing: border-box;
   box-shadow: var(--cg-elevation-1);
   transition: left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              top 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    top 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
@@ -159,11 +159,11 @@
    ========================================================================== */
 
 .cg-toggle.cg-toggle--unselected {
-  --cg-toggle-track-bg: var(--cg-color-border-control, var(--cg-palette-neutral-300));
+  --cg-toggle-track-bg: var(--cg-color-border-control);
   --cg-toggle-thumb-size: 18px;
   --cg-toggle-thumb-top: 3px;
   --cg-toggle-thumb-left: 3px;
-  --cg-toggle-halo-color: var(--cg-color-border-strong, var(--cg-palette-neutral-500));
+  --cg-toggle-halo-color: var(--cg-color-border-strong);
   --cg-toggle-icon-color: var(--cg-color-icon-brand-subtle);
   --cg-toggle-icon-size: 12px;
 }
