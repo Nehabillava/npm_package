@@ -1,0 +1,208 @@
+/* Toggle Switch Styles - BEM syntax matching Figma component specs exactly */
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  vertical-align: middle;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:host([disabled]),
+:host([state="Disabled"]),
+:host([states="Disabled"]) {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Toggle Switch Button (.cg-toggle)
+   ========================================================================== */
+
+.cg-toggle {
+  /* Dimensions matching Figma specifications */
+  --cg-toggle-track-width: 44px;
+  --cg-toggle-track-height: 24px;
+  --cg-toggle-track-radius: var(--cg-radius-full);
+
+  /* Track background token */
+  --cg-toggle-track-bg: var(--cg-color-border-control, var(--cg-palette-neutral-300));
+
+  /* Thumb dimensions & tokens */
+  --cg-toggle-thumb-bg: var(--cg-color-fixed-white);
+  --cg-toggle-thumb-size: 18px;
+  --cg-toggle-thumb-top: 3px;
+  --cg-toggle-thumb-left: 3px;
+
+  /* Halo (ripple) dimensions & tokens */
+  --cg-toggle-halo-size: 32px;
+  --cg-toggle-halo-color: var(--cg-color-border-strong, var(--cg-palette-neutral-500));
+  --cg-toggle-halo-opacity: 0;
+
+  /* Icon dimensions & tokens */
+  --cg-toggle-icon-color: var(--cg-color-icon-brand-subtle);
+  --cg-toggle-icon-size: 12px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: var(--cg-space-0);
+  margin: var(--cg-space-0);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+  border-radius: var(--cg-radius-full);
+}
+
+/* ==========================================================================
+   Track (.cg-toggle__track)
+   ========================================================================== */
+
+.cg-toggle__track {
+  position: relative;
+  width: var(--cg-toggle-track-width);
+  height: var(--cg-toggle-track-height);
+  background-color: var(--cg-toggle-track-bg);
+  border-radius: var(--cg-toggle-track-radius);
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Thumb (.cg-toggle__thumb)
+   ========================================================================== */
+
+.cg-toggle__thumb {
+  position: absolute;
+  top: var(--cg-toggle-thumb-top);
+  left: var(--cg-toggle-thumb-left);
+  width: var(--cg-toggle-thumb-size);
+  height: var(--cg-toggle-thumb-size);
+  background-color: var(--cg-toggle-thumb-bg);
+  border-radius: var(--cg-radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  box-shadow: var(--cg-elevation-1);
+  transition: left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              top 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Halo / Ripple (.cg-toggle__halo) - 32px circular halo centered on thumb
+   ========================================================================== */
+
+.cg-toggle__halo {
+  position: absolute;
+  width: var(--cg-toggle-halo-size);
+  height: var(--cg-toggle-halo-size);
+  border-radius: var(--cg-radius-full);
+  background-color: var(--cg-toggle-halo-color);
+  opacity: var(--cg-toggle-halo-opacity);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Icon (.cg-toggle__icon)
+   ========================================================================== */
+
+.cg-toggle__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --cg-icon-size: var(--cg-toggle-icon-size);
+  width: var(--cg-toggle-icon-size);
+  height: var(--cg-toggle-icon-size);
+  color: var(--cg-toggle-icon-color);
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cg-toggle__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Selected Types (On position)
+   ========================================================================== */
+
+.cg-toggle.cg-toggle--selected {
+  --cg-toggle-track-bg: var(--cg-color-brand-primary);
+  --cg-toggle-thumb-size: 20px;
+  --cg-toggle-thumb-top: 2px;
+  --cg-toggle-thumb-left: 22px;
+  --cg-toggle-halo-color: var(--cg-color-brand-primary);
+  --cg-toggle-icon-color: var(--cg-color-icon-brand);
+  --cg-toggle-icon-size: 14px;
+}
+
+/* ==========================================================================
+   Unselected Types (Off position)
+   ========================================================================== */
+
+.cg-toggle.cg-toggle--unselected {
+  --cg-toggle-track-bg: var(--cg-color-border-control, var(--cg-palette-neutral-300));
+  --cg-toggle-thumb-size: 18px;
+  --cg-toggle-thumb-top: 3px;
+  --cg-toggle-thumb-left: 3px;
+  --cg-toggle-halo-color: var(--cg-color-border-strong, var(--cg-palette-neutral-500));
+  --cg-toggle-icon-color: var(--cg-color-icon-brand-subtle);
+  --cg-toggle-icon-size: 12px;
+}
+
+/* ==========================================================================
+   Interaction States
+   ========================================================================== */
+
+/* 1. Hovered State */
+.cg-toggle:hover:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle.cg-toggle--hovered:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle.cg-toggle--hover:not(:disabled):not(.cg-toggle--disabled) {
+  --cg-toggle-halo-opacity: 0.1;
+}
+
+/* 2. Focused State (keyboard & state prop) */
+.cg-toggle:focus:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle:focus-visible:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle.cg-toggle--focused:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle.cg-toggle--focussed:not(:disabled):not(.cg-toggle--disabled) {
+  --cg-toggle-halo-opacity: 0.1;
+  outline: none;
+}
+
+/* 3. Pressed State */
+.cg-toggle:active:not(:disabled):not(.cg-toggle--disabled),
+.cg-toggle.cg-toggle--pressed:not(:disabled):not(.cg-toggle--disabled) {
+  --cg-toggle-halo-opacity: 0.1;
+  outline: none;
+}
+
+/* 4. Disabled State */
+.cg-toggle:disabled,
+.cg-toggle[disabled],
+.cg-toggle.cg-toggle--disabled {
+  --cg-toggle-track-bg: var(--cg-color-disabled-bg);
+  --cg-toggle-thumb-bg: var(--cg-color-disabled-fg);
+  --cg-toggle-icon-color: var(--cg-color-disabled-bg);
+  --cg-toggle-halo-opacity: 0;
+  cursor: not-allowed;
+  pointer-events: none;
+}

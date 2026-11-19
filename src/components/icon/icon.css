@@ -1,0 +1,44 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 0;
+  width: var(--cg-icon-size, 24px);
+  height: var(--cg-icon-size, 24px);
+  color: var(--cg-color-icon, currentColor);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* 16 x 16 size variant */
+:host([size="16"]),
+:host([size="16x16"]),
+:host([size="16*16"]) {
+  width: var(--cg-icon-size, 16px);
+  height: var(--cg-icon-size, 16px);
+}
+
+/* 24 x 24 size variant (default) */
+:host([size="24"]),
+:host([size="24x24"]),
+:host([size="24*24"]) {
+  width: var(--cg-icon-size, 24px);
+  height: var(--cg-icon-size, 24px);
+}
+
+/* 32 x 32 size variant */
+:host([size="32"]),
+:host([size="32x32"]),
+:host([size="32*32"]) {
+  width: var(--cg-icon-size, 32px);
+  height: var(--cg-icon-size, 32px);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}

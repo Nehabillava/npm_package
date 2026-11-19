@@ -1,0 +1,233 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+:host([disabled]),
+:host([states="Disabled"]) {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cg-radio-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cg-space-200, 8px);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--cg-font-family-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: var(--cg-font-size-300, 14px);
+  color: var(--cg-color-text-primary, #111827);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.cg-radio-wrapper--disabled {
+  cursor: not-allowed;
+  color: var(--cg-color-disabled-fg, #9ca3af);
+  pointer-events: none;
+}
+
+/* Hidden native radio input for accessibility, keyboard navigation, and form participation */
+.cg-radio__native {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* 24px x 24px outer radio boundary matching Figma */
+.cg-radio {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* 24px circular state layer (halo) for hover, focus, and pressed states */
+.cg-radio__state-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--cg-radius-full, 9999px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+/* 18px diameter container circle */
+.cg-radio__container {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--cg-radius-full, 9999px);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 8px diameter inner dot indicator for selected state */
+.cg-radio__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--cg-radius-full, 9999px);
+  background-color: var(--cg-color-icon-on-fill, #ffffff);
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Optional label text */
+.cg-radio__label {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   UNSELECTED TYPE
+   ========================================================================== */
+
+/* 1. Unselected Default */
+.cg-radio--unselected .cg-radio__container {
+  background-color: var(--cg-color-bg-surface, #ffffff);
+  border: 1px solid var(--cg-color-border-strong, #6b7280);
+}
+
+.cg-radio--unselected .cg-radio__dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* 2. Unselected Hovered */
+.cg-radio-wrapper:hover .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--unselected.cg-radio--hovered .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-bg-surface-subtle, #f8f8f8);
+}
+
+.cg-radio-wrapper:hover .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--unselected.cg-radio--hovered .cg-radio__container {
+  background-color: var(--cg-color-bg-surface, #ffffff);
+  border: 1px solid var(--cg-color-border-strong, #6b7280);
+}
+
+/* 3. Unselected Focused */
+.cg-radio__native:focus-visible + .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--unselected.cg-radio--focused .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-palette-neutral-300, #d1d5db);
+}
+
+.cg-radio__native:focus-visible + .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--unselected.cg-radio--focused .cg-radio__container {
+  background-color: var(--cg-color-bg-surface, #ffffff);
+  border: 1px solid var(--cg-color-border-strong, #6b7280);
+}
+
+/* 4. Unselected Pressed */
+.cg-radio-wrapper:active .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--unselected.cg-radio--pressed .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-bg-surface-subtle, #f8f8f8);
+}
+
+.cg-radio-wrapper:active .cg-radio--unselected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--unselected.cg-radio--pressed .cg-radio__container {
+  background-color: var(--cg-color-bg-surface, #ffffff);
+  border: 1px solid var(--cg-palette-neutral-600, #4b5563);
+}
+
+/* 5. Unselected Disabled */
+.cg-radio--unselected.cg-radio--disabled .cg-radio__state-layer {
+  opacity: 0;
+}
+
+.cg-radio--unselected.cg-radio--disabled .cg-radio__container {
+  background-color: var(--cg-color-disabled-bg, #d1d5db);
+  border: 1px solid var(--cg-color-disabled-fg, #9ca3af);
+}
+
+/* ==========================================================================
+   SELECTED TYPE
+   ========================================================================== */
+
+/* 6. Selected Default */
+.cg-radio--selected .cg-radio__container {
+  background-color: var(--cg-color-brand-primary, #252562);
+  border: none;
+}
+
+.cg-radio--selected .cg-radio__dot {
+  opacity: 1;
+  transform: scale(1);
+  background-color: var(--cg-color-icon-on-fill, #ffffff);
+}
+
+/* 7. Selected Hovered */
+.cg-radio-wrapper:hover .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--selected.cg-radio--hovered .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary, #f5f5f6);
+}
+
+.cg-radio-wrapper:hover .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--selected.cg-radio--hovered .cg-radio__container {
+  background-color: var(--cg-palette-primary-600, #0d0d4a);
+  border: none;
+}
+
+/* 8. Selected Focused */
+.cg-radio__native:focus-visible + .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--selected.cg-radio--focused .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-secondary, #0059e7);
+}
+
+.cg-radio__native:focus-visible + .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--selected.cg-radio--focused .cg-radio__container {
+  background-color: var(--cg-color-brand-primary, #252562);
+  border: none;
+}
+
+/* 9. Selected Pressed */
+.cg-radio-wrapper:active .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__state-layer,
+.cg-radio--selected.cg-radio--pressed .cg-radio__state-layer {
+  opacity: 1;
+  background-color: var(--cg-color-brand-on-primary, #f5f5f6);
+}
+
+.cg-radio-wrapper:active .cg-radio--selected:not(.cg-radio--disabled) .cg-radio__container,
+.cg-radio--selected.cg-radio--pressed .cg-radio__container {
+  background-color: var(--cg-palette-primary-400, #525283);
+  border: none;
+}
+
+/* 10. Selected Disabled */
+.cg-radio--selected.cg-radio--disabled .cg-radio__state-layer {
+  opacity: 0;
+}
+
+.cg-radio--selected.cg-radio--disabled .cg-radio__container {
+  background-color: var(--cg-color-disabled-fg, #9ca3af);
+  border: none;
+}
+
+.cg-radio--selected.cg-radio--disabled .cg-radio__dot {
+  opacity: 1;
+  transform: scale(1);
+  background-color: var(--cg-color-icon-on-fill, #ffffff);
+}

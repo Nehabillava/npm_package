@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import '../components/breadcrumb/breadcrumb';
+import { icons, type IconName } from '../components/icon/icon';
+
+const iconNames = Object.keys(icons) as IconName[];
 
 interface BreadcrumbArgs {
   type: 'Default' | 'Overflow' | 'last item';
@@ -28,12 +31,15 @@ const meta: Meta<BreadcrumbArgs> = {
       description: 'Breadcrumb item state',
     },
     separatorIcon: {
-      control: { type: 'text' },
+      control: { type: 'select' },
+      options: iconNames,
       description: 'Separator icon (instance swap)',
     },
     leadingIcon: {
-      control: { type: 'text' },
+      control: { type: 'select' },
+      options: iconNames,
       description: 'Leading icon (instance swap)',
+      if: { arg: 'icon', eq: true },
     },
     breadcrumb: {
       control: { type: 'text' },

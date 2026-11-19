@@ -1,14 +1,8 @@
 /// <reference types="vite/client" />
 
 import styles from './breadcrumb.css?inline';
-import {
-  chevronRight,
-  home,
-  moreHorizontal,
-  slash1,
-  slash,
-  icons,
-} from '../../../icons';
+import '../icon/icon';
+import { icons, type IconName } from '../icon/icon';
 
 export type BreadcrumbType = 'Default' | 'Overflow' | 'last item';
 export type BreadcrumbState =
@@ -131,18 +125,6 @@ export class BreadcrumbItem extends HTMLElement {
     this.setAttribute('label', val ? 'true' : 'false');
   }
 
-  private resolveIconSvg(name: string): string {
-    if (!name) return '';
-    if (name.trim().startsWith('<svg')) return name;
-    const key = name as keyof typeof icons;
-    if (icons && icons[key]) return icons[key];
-    if (name === 'home') return home;
-    if (name === 'chevron-right' || name === 'chevronRight') return chevronRight;
-    if (name === 'slash' || name === 'slash-1' || name === 'slash1') return slash1 || slash;
-    if (name === 'more-horizontal' || name === 'moreHorizontal') return moreHorizontal;
-    return '';
-  }
-
   private handleClick = (e: MouseEvent): void => {
     if (this.state === 'Disabled') {
       e.preventDefault();
@@ -174,9 +156,6 @@ export class BreadcrumbItem extends HTMLElement {
     const showLabel = this.label;
     const showSeparator = currentType !== 'last item';
 
-    const leadingSvg = this.resolveIconSvg(this.leadingIcon);
-    const separatorSvg = this.resolveIconSvg(this.separatorIcon);
-
     const typeClass =
       currentType === 'last item'
         ? 'cg-breadcrumb__item--last-item'
@@ -200,16 +179,16 @@ export class BreadcrumbItem extends HTMLElement {
 
     const textContent = currentType === 'Overflow' ? '...' : this.breadcrumb;
 
-    const leadingIconHtml = showLeadingIcon && leadingSvg
-      ? `<span class="cg-breadcrumb__leading-icon cg-breadcrumb__icon" aria-hidden="true">${leadingSvg}</span>`
+    const leadingIconHtml = showLeadingIcon && this.leadingIcon
+      ? `<cg-icon class="cg-breadcrumb__leading-icon cg-breadcrumb__icon" name="${this.leadingIcon}" size="16" aria-hidden="true"></cg-icon>`
       : '';
 
     const labelHtml = showLabel
       ? `<span class="cg-breadcrumb__label">${textContent}</span>`
       : '';
 
-    const separatorHtml = showSeparator && separatorSvg
-      ? `<span class="cg-breadcrumb__separator cg-breadcrumb__icon" aria-hidden="true">${separatorSvg}</span>`
+    const separatorHtml = showSeparator && this.separatorIcon
+      ? `<cg-icon class="cg-breadcrumb__separator cg-breadcrumb__icon" name="${this.separatorIcon}" size="16" aria-hidden="true"></cg-icon>`
       : '';
 
     const isInteractive = currentType !== 'last item' && currentState !== 'Disabled';
