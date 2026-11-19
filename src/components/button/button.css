@@ -1,0 +1,330 @@
+
+/*
+ * CocoGrid Button — styling only.
+ * Behaviour lives in button.ts.
+ *
+ * All design values use generated CocoGrid tokens.
+ * Private --_* properties are internal to this component.
+ */
+
+:host {
+  display: inline-flex;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([full-width]),
+:host([fullwidth]) {
+  display: flex;
+  width: 100%;
+}
+
+:host([full-width]) .button,
+:host([fullwidth]) .button,
+.button[data-full-width] {
+  width: 100%;
+}
+
+/* ---------- Base ---------- */
+
+.button {
+  --_icon-size: 16px;
+  --_pad-x: var(--cg-space-300);
+  --_pad-y: var(--cg-space-150);
+  --_pad-icon-only: var(--cg-space-200);
+
+  --_bg: transparent;
+  --_overlay: transparent;
+  --_border: transparent;
+
+  --_fg: currentColor;
+  --_icon: currentColor;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--cg-space-150);
+  margin: var(--cg-space-0);
+
+  border: var(--cg-border-width-none);
+  padding: var(--_pad-y) var(--_pad-x);
+  border-radius: var(--cg-radius-sm);
+
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+
+  box-shadow: inset 0 0 0 var(--cg-border-width-thin) var(--_border);
+
+  color: var(--_fg);
+
+  font-family: var(--cg-typography-label-md-font-family);
+  font-size: var(--cg-typography-label-md-font-size);
+  font-weight: var(--cg-typography-label-md-font-weight);
+  line-height: var(--cg-typography-label-md-line-height);
+  letter-spacing: var(--cg-typography-label-md-letter-spacing);
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.button:hover:not(:disabled) {
+  cursor: pointer;
+}
+
+/* ---------- Focus ---------- */
+
+.button:focus-visible {
+  outline: var(--cg-border-width-thick) solid var(--cg-color-border-focus);
+  outline-offset: calc(var(--cg-border-width-thick) * -1);
+}
+
+/* ---------- Icons ---------- */
+
+/*
+ * Icons are supplied through named slots or icon attributes.
+ * Uses <cg-icon> component or slotted SVG with currentColor.
+ * This allows the semantic icon token to control their color.
+ */
+
+slot[name="leading-icon"]::slotted(svg),
+slot[name="trailing-icon"]::slotted(svg),
+slot[name="leading-icon"]::slotted(cg-icon),
+slot[name="trailing-icon"]::slotted(cg-icon),
+slot[name="leading-icon"] > cg-icon,
+slot[name="trailing-icon"] > cg-icon {
+  display: block;
+  flex: none;
+
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  --cg-icon-size: var(--_icon-size);
+
+  color: var(--_icon);
+  stroke: currentColor;
+}
+
+slot[name="leading-icon"] > cg-icon[hidden],
+slot[name="trailing-icon"] > cg-icon[hidden],
+slot[name="leading-icon"] > cg-icon:not([name]),
+slot[name="trailing-icon"] > cg-icon:not([name]),
+slot[name="leading-icon"] > cg-icon[name=""],
+slot[name="trailing-icon"] > cg-icon[name=""] {
+  display: none !important;
+}
+
+/* ---------- Sizes ---------- */
+
+.button[data-size="sm"] {
+  --_pad-y: var(--cg-space-100);
+  --_pad-icon-only: var(--cg-space-150);
+
+  font-family: var(--cg-typography-label-sm-font-family);
+  font-size: var(--cg-typography-label-sm-font-size);
+  line-height: var(--cg-typography-label-sm-line-height);
+  letter-spacing: var(--cg-typography-label-sm-letter-spacing);
+}
+
+.button[data-size="lg"] {
+  --_pad-y: var(--cg-space-200);
+  --_pad-icon-only: var(--cg-space-250);
+
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-size: var(--cg-typography-label-lg-font-size);
+  font-weight: var(--cg-typography-label-lg-font-weight);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+}
+
+/* ---------- Icon only ---------- */
+
+.button[data-icon-only] {
+  --_pad-x: var(--_pad-icon-only);
+  --_pad-y: var(--_pad-icon-only);
+}
+
+.button[data-icon-only] slot:not([name]) {
+  display: none;
+}
+
+/* ---------- Primary ---------- */
+
+.button[data-variant="primary"] {
+  --_bg: var(--cg-color-brand-primary);
+  --_fg: var(--cg-color-text-inverse);
+  --_icon: var(--cg-color-icon-on-fill);
+}
+
+.button[data-variant="primary"]:hover:not(:disabled),
+:host([data-state="hover"]) .button[data-variant="primary"]:not(:disabled) {
+  --_overlay: var(--cg-palette-overlay-dark-8);
+}
+
+.button[data-variant="primary"]:focus-visible:not(:disabled),
+:host([data-state="focused"]) .button[data-variant="primary"]:not(:disabled) {
+  --_overlay: var(--cg-palette-overlay-dark-16);
+}
+
+.button[data-variant="primary"]:active:not(:disabled),
+:host([data-state="pressed"]) .button[data-variant="primary"]:not(:disabled) {
+  --_overlay: var(--cg-palette-overlay-light-10);
+}
+
+.button[data-variant="primary"]:disabled,
+:host([data-state="disabled"]) .button[data-variant="primary"] {
+  --_bg: var(--cg-color-disabled-bg);
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+}
+
+/* ---------- Secondary ---------- */
+
+.button[data-variant="secondary"] {
+  --_border: var(--cg-color-brand-primary);
+  --_fg: var(--cg-color-brand-primary);
+  --_icon: var(--cg-color-icon);
+}
+
+.button[data-variant="secondary"]:hover:not(:disabled),
+:host([data-state="hover"]) .button[data-variant="secondary"]:not(:disabled) {
+  --_border: var(--cg-palette-primary-600);
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="secondary"]:focus-visible:not(:disabled),
+:host([data-state="focused"]) .button[data-variant="secondary"]:not(:disabled) {
+  --_border: var(--cg-palette-primary-600);
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="secondary"]:active:not(:disabled),
+:host([data-state="pressed"]) .button[data-variant="secondary"]:not(:disabled) {
+  --_border: var(--cg-palette-primary-400);
+  --_fg: var(--cg-palette-primary-400);
+}
+
+.button[data-variant="secondary"]:disabled,
+:host([data-state="disabled"]) .button[data-variant="secondary"] {
+  --_border: var(--cg-color-disabled-bg);
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+}
+
+/* ---------- Neutral ---------- */
+
+.button[data-variant="neutral"] {
+  --_bg: var(--cg-palette-neutral-100);
+  --_border: var(--cg-palette-neutral-400);
+  --_fg: var(--cg-color-text-strongest);
+  --_icon: var(--cg-color-icon);
+}
+
+.button[data-variant="neutral"]:hover:not(:disabled),
+:host([data-state="hover"]) .button[data-variant="neutral"]:not(:disabled) {
+  --_bg: var(--cg-color-bg-surface-subtle);
+}
+
+.button[data-variant="neutral"]:focus-visible:not(:disabled),
+:host([data-state="focused"]) .button[data-variant="neutral"]:not(:disabled) {
+  outline: var(--cg-border-width-thick) solid var(--cg-color-border-focus);
+}
+
+.button[data-variant="neutral"]:active:not(:disabled),
+:host([data-state="pressed"]) .button[data-variant="neutral"]:not(:disabled) {
+  --_bg: var(--cg-color-bg-surface-strong);
+}
+
+.button[data-variant="neutral"]:disabled,
+:host([data-state="disabled"]) .button[data-variant="neutral"] {
+  --_bg: var(--cg-color-disabled-bg);
+  --_border: transparent;
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+}
+
+/* ---------- Ghost ---------- */
+
+.button[data-variant="ghost"] {
+  --_fg: var(--cg-color-brand-primary);
+  --_icon: var(--cg-color-icon);
+}
+
+.button[data-variant="ghost"]:hover:not(:disabled),
+:host([data-state="hover"]) .button[data-variant="ghost"]:not(:disabled) {
+  --_bg: var(--cg-palette-primary-100);
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="ghost"]:focus-visible:not(:disabled),
+:host([data-state="focused"]) .button[data-variant="ghost"]:not(:disabled) {
+  --_bg: var(--cg-palette-primary-100);
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="ghost"]:active:not(:disabled),
+:host([data-state="pressed"]) .button[data-variant="ghost"]:not(:disabled) {
+  --_bg: transparent;
+  --_fg: var(--cg-palette-primary-400);
+}
+
+.button[data-variant="ghost"]:disabled,
+:host([data-state="disabled"]) .button[data-variant="ghost"] {
+  --_bg: transparent;
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+}
+
+/* ---------- Link ---------- */
+
+.button[data-variant="link"] {
+  --_pad-x: var(--cg-space-0);
+  --_pad-y: var(--cg-space-0);
+
+  --_fg: var(--cg-color-brand-primary);
+  --_icon: var(--cg-color-icon);
+}
+
+.button[data-variant="link"]:hover:not(:disabled),
+:host([data-state="hover"]) .button[data-variant="link"]:not(:disabled) {
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="link"]:focus-visible:not(:disabled),
+:host([data-state="focused"]) .button[data-variant="link"]:not(:disabled) {
+  --_fg: var(--cg-palette-primary-600);
+}
+
+.button[data-variant="link"]:active:not(:disabled),
+:host([data-state="pressed"]) .button[data-variant="link"]:not(:disabled) {
+  --_fg: var(--cg-palette-primary-400);
+}
+
+.button[data-variant="link"]:disabled,
+:host([data-state="disabled"]) .button[data-variant="link"] {
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+}
+
+/* ---------- Forced colors ---------- */
+
+@media (forced-colors: active) {
+  .button {
+    outline: var(--cg-border-width-thin) solid ButtonText;
+    outline-offset: calc(var(--cg-border-width-thin) * -1);
+  }
+
+  .button:disabled {
+    outline-color: GrayText;
+  }
+
+  .button:focus-visible {
+    outline: var(--cg-border-width-thick) solid Highlight;
+    outline-offset: calc(var(--cg-border-width-thick) * -1);
+  }
+}

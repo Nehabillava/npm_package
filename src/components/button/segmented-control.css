@@ -1,0 +1,272 @@
+/**
+ * CocoGrid Segmented Control & Segmented Control Item — styling only.
+ * Source: CG Marketplace UI Kit › SegmentedControlItem (Figma node 8066:9516).
+ *
+ * All design values use generated CocoGrid tokens from tokens.css.
+ * Private --_* properties are internal to this component.
+ */
+
+/* ==========================================================================
+   Segmented Control (Group Container)
+   ========================================================================== */
+
+:host(cg-segmented-control),
+:host(segmented-control) {
+  display: inline-flex;
+  align-items: center;
+}
+
+:host(cg-segmented-control[full-width]),
+:host(segmented-control[full-width]) {
+  display: flex;
+  width: 100%;
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--cg-space-0);
+  margin: var(--cg-space-0);
+  border: var(--cg-border-width-none);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+:host([full-width]) .segmented-control {
+  display: flex;
+  width: 100%;
+}
+
+::slotted(cg-segmented-control-item),
+::slotted(segmented-control-item) {
+  flex: 0 0 auto;
+}
+
+:host([full-width]) ::slotted(cg-segmented-control-item),
+:host([full-width]) ::slotted(segmented-control-item) {
+  flex: 1 1 0;
+}
+
+/* ==========================================================================
+   Segmented Control Item
+   ========================================================================== */
+
+:host(cg-segmented-control-item),
+:host(segmented-control-item) {
+  display: inline-flex;
+  box-sizing: border-box;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.segment-item {
+  --_bg: transparent;
+  --_fg: var(--cg-color-text-subtle);
+  --_icon: var(--cg-color-icon);
+  --_border: var(--cg-color-border-subtle);
+  --_overlay: transparent;
+  --_radius-tl: var(--cg-radius-none);
+  --_radius-bl: var(--cg-radius-none);
+  --_radius-tr: var(--cg-radius-none);
+  --_radius-br: var(--cg-radius-none);
+
+  --_pad-x: var(--cg-space-400);
+  --_pad-y: var(--cg-space-200);
+  --_gap: var(--cg-space-200);
+  --_icon-size: 16px;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  gap: var(--_gap);
+  margin: var(--cg-space-0);
+  padding: var(--_pad-y) var(--_pad-x);
+
+  border: var(--cg-border-width-thin) solid var(--_border);
+  border-radius: var(--_radius-tl) var(--_radius-tr) var(--_radius-br) var(--_radius-bl);
+
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  color: var(--_fg);
+
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-size: var(--cg-typography-label-lg-font-size);
+  font-weight: var(--cg-typography-label-lg-font-weight);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.segment-item:hover:not(:disabled) {
+  cursor: pointer;
+}
+
+/* ---------- Focus ---------- */
+.segment-item:focus-visible,
+:host([data-state="focus"]) .segment-item:not(:disabled),
+:host([data-state="focused"]) .segment-item:not(:disabled) {
+  outline: var(--cg-border-width-thick) solid var(--cg-color-border-focus);
+  outline-offset: calc(var(--cg-border-width-thick) * -1);
+  z-index: 2;
+}
+
+/* ---------- Position Radius & Borders ---------- */
+
+/* Start position: rounded outer left corners */
+:host([position="start"]) .segment-item,
+.segment-item[data-position="start"] {
+  --_radius-tl: var(--cg-radius-full);
+  --_radius-bl: var(--cg-radius-full);
+  --_radius-tr: var(--cg-radius-none);
+  --_radius-br: var(--cg-radius-none);
+}
+
+/* Middle position: flat corners & seamless joined borders */
+:host([position="middle"]) .segment-item,
+.segment-item[data-position="middle"] {
+  --_radius-tl: var(--cg-radius-none);
+  --_radius-bl: var(--cg-radius-none);
+  --_radius-tr: var(--cg-radius-none);
+  --_radius-br: var(--cg-radius-none);
+  border-left-width: var(--cg-border-width-none);
+}
+
+/* End position: rounded outer right corners & seamless joined borders */
+:host([position="end"]) .segment-item,
+.segment-item[data-position="end"] {
+  --_radius-tl: var(--cg-radius-none);
+  --_radius-bl: var(--cg-radius-none);
+  --_radius-tr: var(--cg-radius-full);
+  --_radius-br: var(--cg-radius-full);
+  border-left-width: var(--cg-border-width-none);
+}
+
+/* Single position: all corners rounded */
+:host([position="single"]) .segment-item,
+.segment-item[data-position="single"] {
+  --_radius-tl: var(--cg-radius-full);
+  --_radius-bl: var(--cg-radius-full);
+  --_radius-tr: var(--cg-radius-full);
+  --_radius-br: var(--cg-radius-full);
+}
+
+/* ---------- Sizes ---------- */
+
+/* sm size */
+:host([size="sm"]) .segment-item,
+.segment-item[data-size="sm"] {
+  --_pad-y: var(--cg-space-100);
+  font-family: var(--cg-typography-label-sm-font-family);
+  font-size: var(--cg-typography-label-sm-font-size);
+  line-height: var(--cg-typography-label-sm-line-height);
+  letter-spacing: var(--cg-typography-label-sm-letter-spacing);
+}
+
+/* md size (default) */
+:host([size="md"]) .segment-item,
+.segment-item[data-size="md"] {
+  --_pad-y: var(--cg-space-200);
+  font-family: var(--cg-typography-label-lg-font-family);
+  font-size: var(--cg-typography-label-lg-font-size);
+  line-height: var(--cg-typography-label-lg-line-height);
+  letter-spacing: var(--cg-typography-label-lg-letter-spacing);
+}
+
+/* ---------- Unselected State (Default) ---------- */
+
+:host(:not([selected])) .segment-item,
+.segment-item:not([data-selected]) {
+  --_bg: transparent;
+  --_border: var(--cg-color-border-subtle);
+  --_fg: var(--cg-color-text-subtle);
+  --_icon: var(--cg-color-icon);
+}
+
+:host(:not([selected])) .segment-item:hover:not(:disabled),
+:host(:not([selected])[data-state="hover"]) .segment-item:not(:disabled) {
+  --_bg: var(--cg-color-bg-surface-subtle);
+  --_fg: var(--cg-color-text-strong);
+  --_icon: var(--cg-color-icon);
+}
+
+:host(:not([selected])) .segment-item:active:not(:disabled),
+:host(:not([selected])[data-state="pressed"]) .segment-item:not(:disabled) {
+  --_bg: var(--cg-color-bg-surface-strong);
+  --_fg: var(--cg-color-text-strongest);
+  --_icon: var(--cg-color-icon);
+}
+
+/* ---------- Selected State ---------- */
+
+:host([selected]) .segment-item,
+.segment-item[data-selected] {
+  --_bg: var(--cg-color-brand-primary);
+  --_border: var(--cg-color-brand-primary);
+  --_fg: var(--cg-color-text-inverse);
+  --_icon: var(--cg-color-icon-on-fill);
+  z-index: 1;
+}
+
+:host([selected]) .segment-item:hover:not(:disabled),
+:host([selected][data-state="hover"]) .segment-item:not(:disabled) {
+  --_overlay: var(--cg-palette-overlay-dark-8);
+  --_icon: var(--cg-color-icon-on-fill);
+}
+
+:host([selected]) .segment-item:active:not(:disabled),
+:host([selected][data-state="pressed"]) .segment-item:not(:disabled) {
+  --_overlay: var(--cg-palette-overlay-light-10);
+  --_icon: var(--cg-color-icon-on-fill);
+}
+
+/* ---------- Disabled State ---------- */
+
+.segment-item:disabled,
+:host([disabled]) .segment-item,
+:host([data-state="disabled"]) .segment-item {
+  --_bg: var(--cg-color-disabled-bg);
+  --_border: var(--cg-color-disabled-bg);
+  --_fg: var(--cg-color-disabled-fg);
+  --_icon: var(--cg-color-disabled-fg);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Icons ---------- */
+
+slot[name="leading-icon"]::slotted(cg-icon),
+slot[name="trailing-icon"]::slotted(cg-icon),
+slot[name="leading-icon"]::slotted(svg),
+slot[name="trailing-icon"]::slotted(svg),
+slot[name="leading-icon"] > cg-icon,
+slot[name="trailing-icon"] > cg-icon {
+  display: block;
+  flex: none;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  --cg-icon-size: var(--_icon-size);
+  color: var(--_icon);
+  stroke: currentColor;
+}
+
+slot[name="leading-icon"] > cg-icon[hidden],
+slot[name="trailing-icon"] > cg-icon[hidden],
+slot[name="leading-icon"] > cg-icon:not([name]),
+slot[name="trailing-icon"] > cg-icon:not([name]),
+slot[name="leading-icon"] > cg-icon[name=""],
+slot[name="trailing-icon"] > cg-icon[name=""] {
+  display: none !important;
+}
