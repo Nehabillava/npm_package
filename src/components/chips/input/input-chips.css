@@ -1,0 +1,273 @@
+/* Input Chips Styles - BEM syntax matching Figma component specs exactly */
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+:host([disabled]),
+:host([state="Disabled"]) {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Input Chips Root (.cg-input-chips)
+   ========================================================================== */
+
+.cg-input-chips {
+  /* Modifier custom properties: Default size, Unselected, Default state */
+  --chip-bg: var(--cg-color-bg-surface);
+  --chip-border-color: var(--cg-color-border-strong);
+  --chip-border-width: 1px;
+  --chip-radius: var(--cg-radius-lg);
+  --chip-fg: var(--cg-color-text-default);
+  --chip-icon: var(--cg-color-icon-default);
+  --chip-gap: var(--cg-space-200);
+  --chip-padding: var(--cg-space-100) var(--cg-space-200) var(--cg-space-100) var(--cg-space-300);
+  --chip-min-height: 36px;
+
+  /* Typography variables (Default size: label-md) */
+  --chip-font-family: var(--cg-typography-label-md-font-family);
+  --chip-font-size: var(--cg-typography-label-md-font-size);
+  --chip-font-weight: var(--cg-typography-label-md-font-weight);
+  --chip-line-height: var(--cg-typography-label-md-line-height);
+  --chip-letter-spacing: var(--cg-typography-label-md-letter-spacing);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--chip-gap);
+  padding: var(--chip-padding);
+  min-height: var(--chip-min-height);
+  border: var(--chip-border-width) solid var(--chip-border-color);
+  border-radius: var(--chip-radius);
+  background-color: var(--chip-bg);
+  color: var(--chip-fg);
+  font-family: var(--chip-font-family);
+  font-size: var(--chip-font-size);
+  font-weight: var(--chip-font-weight);
+  line-height: var(--chip-line-height);
+  letter-spacing: var(--chip-letter-spacing);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* ==========================================================================
+   Size Modifier: small (.cg-input-chips--small)
+   ========================================================================== */
+
+.cg-input-chips.cg-input-chips--small {
+  --chip-gap: var(--cg-space-100);
+  --chip-padding: var(--cg-space-50) var(--cg-space-150) var(--cg-space-50) var(--cg-space-200);
+  --chip-min-height: 28px;
+
+  /* Typography variables (small size: label-sm, font-weight bound to label-md in Figma) */
+  --chip-font-family: var(--cg-typography-label-sm-font-family);
+  --chip-font-size: var(--cg-typography-label-sm-font-size);
+  --chip-font-weight: var(--cg-typography-label-md-font-weight);
+  --chip-line-height: var(--cg-typography-label-sm-line-height);
+  --chip-letter-spacing: var(--cg-typography-label-sm-letter-spacing);
+}
+
+/* ==========================================================================
+   States: Unselected (Selected = false)
+   ========================================================================== */
+
+/* Hover State */
+.cg-input-chips:not(.cg-input-chips--selected):hover,
+.cg-input-chips:not(.cg-input-chips--selected).cg-input-chips--hover {
+  --chip-bg: var(--cg-color-bg-surface-subtle);
+  --chip-border-color: var(--cg-color-border-strong);
+  --chip-border-width: 1px;
+}
+
+/* Focused State */
+.cg-input-chips:not(.cg-input-chips--selected):focus-visible,
+.cg-input-chips:not(.cg-input-chips--selected).cg-input-chips--focused {
+  --chip-bg: var(--cg-color-bg-surface);
+  --chip-border-color: var(--cg-color-border-focus);
+  --chip-border-width: 2px;
+}
+
+/* Pressed State */
+.cg-input-chips:not(.cg-input-chips--selected):active,
+.cg-input-chips:not(.cg-input-chips--selected).cg-input-chips--pressed {
+  --chip-bg: var(--cg-color-bg-surface-strong);
+  --chip-border-color: var(--cg-color-border-strong);
+  --chip-border-width: 1px;
+}
+
+/* Disabled State */
+.cg-input-chips:not(.cg-input-chips--selected):disabled,
+.cg-input-chips:not(.cg-input-chips--selected)[disabled],
+.cg-input-chips:not(.cg-input-chips--selected).cg-input-chips--disabled {
+  --chip-bg: var(--cg-color-disabled-bg);
+  --chip-border-color: var(--cg-color-disabled-bg);
+  --chip-border-width: 1px;
+  --chip-fg: var(--cg-color-disabled-fg);
+  --chip-icon: var(--cg-color-disabled-fg);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   States: Selected (Selected = true)
+   ========================================================================== */
+
+/* Default State (Selected) */
+.cg-input-chips.cg-input-chips--selected {
+  --chip-bg: var(--cg-color-brand-primary);
+  --chip-border-color: transparent;
+  --chip-border-width: 0px;
+  --chip-fg: var(--cg-color-brand-on-primary);
+}
+
+/* Hover State (Selected) */
+.cg-input-chips.cg-input-chips--selected:hover,
+.cg-input-chips.cg-input-chips--selected.cg-input-chips--hover {
+  --chip-bg: var(--cg-palette-primary-600);
+  --chip-border-color: transparent;
+  --chip-border-width: 0px;
+  --chip-fg: var(--cg-color-brand-on-primary);
+}
+
+/* Focused State (Selected) */
+.cg-input-chips.cg-input-chips--selected:focus-visible,
+.cg-input-chips.cg-input-chips--selected.cg-input-chips--focused {
+  --chip-bg: var(--cg-color-brand-primary);
+  --chip-border-color: var(--cg-color-border-focus);
+  --chip-border-width: 2px;
+  --chip-fg: var(--cg-color-brand-on-primary);
+}
+
+/* Pressed State (Selected) */
+.cg-input-chips.cg-input-chips--selected:active,
+.cg-input-chips.cg-input-chips--selected.cg-input-chips--pressed {
+  --chip-bg: var(--cg-palette-primary-400);
+  --chip-border-color: transparent;
+  --chip-border-width: 0px;
+  --chip-fg: var(--cg-color-brand-on-primary);
+}
+
+/* Disabled State (Selected) */
+.cg-input-chips.cg-input-chips--selected:disabled,
+.cg-input-chips.cg-input-chips--selected[disabled],
+.cg-input-chips.cg-input-chips--selected.cg-input-chips--disabled {
+  --chip-bg: var(--cg-color-disabled-bg);
+  --chip-border-color: transparent;
+  --chip-border-width: 0px;
+  --chip-fg: var(--cg-color-disabled-fg);
+  --chip-icon: var(--cg-color-disabled-fg);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Internal Elements (.cg-input-chips__avatar, __leading-icon, __label, __close-btn)
+   ========================================================================== */
+
+/* Avatar */
+.cg-input-chips__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cg-space-450);
+  height: var(--cg-space-450);
+  border-radius: 100px;
+  overflow: hidden;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.cg-input-chips__avatar ::slotted(img),
+.cg-input-chips__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 100px;
+  display: block;
+}
+
+.cg-input-chips__avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 100px;
+  background-color: var(--chip-fg);
+  opacity: 0.25;
+  display: block;
+}
+
+/* Leading Icon (Base icons/star: 16x16) */
+.cg-input-chips__leading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--chip-icon);
+  flex-shrink: 0;
+}
+
+/* Label */
+.cg-input-chips__label {
+  display: inline-block;
+  color: var(--chip-fg);
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* Close Button & Close Icon (Base icons/x) */
+.cg-input-chips__close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--chip-icon);
+  cursor: pointer;
+  line-height: 0;
+  border-radius: var(--cg-radius-full, 9999px);
+  outline: none;
+  flex-shrink: 0;
+}
+
+.cg-input-chips__close-btn:focus-visible {
+  outline: 2px solid var(--cg-color-border-focus);
+}
+
+.cg-input-chips__close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20.57px;
+  height: 20.57px;
+  --cg-icon-size: 20.57px;
+  color: inherit;
+}
+
+/* Special case from Figma: State=Disabled, Selected=false, Size=Default has 24px close icon */
+.cg-input-chips.cg-input-chips--disabled:not(.cg-input-chips--selected):not(.cg-input-chips--small) .cg-input-chips__close-icon {
+  width: 24px;
+  height: 24px;
+  --cg-icon-size: 24px;
+}
+
+.cg-input-chips--disabled .cg-input-chips__close-btn,
+.cg-input-chips[disabled] .cg-input-chips__close-btn {
+  cursor: not-allowed;
+  pointer-events: none;
+}
