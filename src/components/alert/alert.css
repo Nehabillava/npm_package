@@ -1,5 +1,23 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
 /* Alert container */
 .cg-alert {
+  --_bg: var(--cg-color-bg-surface);
+  --_border-color: var(--cg-color-border);
+  --_accent-bg: var(--cg-palette-neutral-400);
+  --_title-color: var(--cg-color-text-strong);
+  --_desc-color: var(--cg-color-text);
+  --_icon-color: var(--cg-color-icon);
+  --_primary-btn-bg: var(--cg-color-brand-primary);
+
   position: relative;
   display: flex;
   align-items: center;
@@ -8,52 +26,55 @@
   width: 100%;
   box-sizing: border-box;
   overflow: clip;
-  border: var(--cg-border-width-thin) solid var(--cg-color-border);
+  border: var(--cg-border-width-thin) solid var(--_border-color);
   border-radius: var(--cg-radius-sm);
-  background: var(--cg-color-bg-surface);
+  background-color: var(--_bg);
 }
 
-/* Info alert */
-.cg-alert--success cg-button {
-  --cg-button-primary-bg: var(--cg-color-status-info);
+/* Local custom properties per modifier */
+.cg-alert--default {
+  --_bg: var(--cg-color-bg-surface);
+  --_border-color: var(--cg-color-border);
+  --_accent-bg: var(--cg-palette-neutral-400);
+  --_title-color: var(--cg-color-text-strong);
+  --_desc-color: var(--cg-color-text);
+  --_icon-color: var(--cg-color-icon);
+  --_primary-btn-bg: var(--cg-color-brand-primary);
 }
 
-.cg-alert--success cg-button[variant="primary"] {
-  --cg-color-brand-primary: var(--cg-color-status-info);
-}
-
-/* Warning alert */
-.cg-alert--warning cg-button {
-  --cg-button-primary-bg: var(--cg-color-status-warning);
-}
-
-.cg-alert--warning cg-button[variant="primary"] {
-  --cg-color-brand-primary: var(--cg-color-status-warning);
-}
-
-/* Error alert */
-.cg-alert--error cg-button {
-  --cg-button-primary-bg: var(--cg-color-status-error);
-}
-
-.cg-alert--error cg-button[variant="primary"] {
-  --cg-color-brand-primary: var(--cg-color-status-error);
-}
-
-/* Alert types */
 .cg-alert--success {
-  background: var(--cg-color-status-info-on);
-  border-color: var(--cg-color-status-info-on-strong);
+  --_bg: var(--cg-color-status-info-on);
+  --_border-color: var(--cg-color-status-info-on-strong);
+  --_accent-bg: var(--cg-palette-blue-600);
+  --_title-color: var(--cg-color-status-info);
+  --_desc-color: var(--cg-color-text);
+  --_icon-color: var(--cg-color-status-info);
+  --_primary-btn-bg: var(--cg-color-status-info);
 }
 
 .cg-alert--warning {
-  background: var(--cg-color-status-warning-on);
-  border-color: var(--cg-color-status-warning-on-strong);
+  --_bg: var(--cg-color-status-warning-on);
+  --_border-color: var(--cg-color-status-warning-on-strong);
+  --_accent-bg: var(--cg-palette-amber-600);
+  --_title-color: var(--cg-color-status-warning);
+  --_desc-color: var(--cg-color-text);
+  --_icon-color: var(--cg-color-status-warning);
+  --_primary-btn-bg: var(--cg-color-status-warning);
 }
 
 .cg-alert--error {
-  background: var(--cg-color-status-error-on);
-  border-color: var(--cg-color-status-error-on-strong);
+  --_bg: var(--cg-color-status-error-on);
+  --_border-color: var(--cg-color-status-error-on-strong);
+  --_accent-bg: var(--cg-palette-red-500);
+  --_title-color: var(--cg-color-status-error);
+  --_desc-color: var(--cg-color-text);
+  --_icon-color: var(--cg-color-status-error);
+  --_primary-btn-bg: var(--cg-color-status-error);
+}
+
+/* Primary button status background token inheritance */
+.cg-alert__primary-button {
+  --cg-color-brand-primary: var(--_primary-btn-bg);
 }
 
 /* Inner layout */
@@ -74,7 +95,7 @@
   gap: var(--cg-space-300);
 }
 
-/* Leading icon */
+/* Leading icon container */
 .cg-alert__icon {
   display: inline-flex;
   align-items: center;
@@ -82,7 +103,7 @@
   flex-shrink: 0;
   width: var(--cg-space-600);
   height: var(--cg-space-600);
-  color: var(--cg-color-icon);
+  color: var(--_icon-color);
 }
 
 .cg-alert__icon cg-icon {
@@ -110,7 +131,7 @@
 
 .cg-alert__title {
   max-height: 20px;
-  color: var(--cg-color-text-strong);
+  color: var(--_title-color);
   font-family: var(--cg-typography-title-sm-font-family);
   font-size: var(--cg-typography-title-sm-font-size);
   font-weight: var(--cg-typography-title-sm-font-weight);
@@ -120,7 +141,7 @@
 
 .cg-alert__description {
   max-height: 40px;
-  color: var(--cg-color-text);
+  color: var(--_desc-color);
   font-family: var(--cg-typography-body-md-font-family);
   font-size: var(--cg-typography-body-md-font-size);
   font-weight: var(--cg-typography-body-md-font-weight);
@@ -128,61 +149,12 @@
   letter-spacing: var(--cg-typography-body-md-letter-spacing);
 }
 
-/* Type-specific text and icon colors */
-.cg-alert--success .cg-alert__title,
-.cg-alert--success .cg-alert__icon {
-  color: var(--cg-color-status-info);
-}
-
-.cg-alert--warning .cg-alert__title,
-.cg-alert--warning .cg-alert__icon {
-  color: var(--cg-color-status-warning);
-}
-
-.cg-alert--error .cg-alert__title,
-.cg-alert--error .cg-alert__icon {
-  color: var(--cg-color-status-error);
-}
-
-/* Actions */
+/* Actions layout */
 .cg-alert__actions {
   display: flex;
   align-items: center;
   gap: var(--cg-space-300);
   flex-shrink: 0;
-}
-
-/* Existing Button component host */
-.cg-alert__actions cg-button {
-  flex-shrink: 0;
-}
-
-/* Close button */
-.cg-alert__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: var(--cg-space-200);
-  margin: var(--cg-space-0);
-  border: var(--cg-border-width-none);
-  border-radius: var(--cg-radius-sm);
-  background: transparent;
-  color: var(--cg-color-icon);
-  cursor: pointer;
-}
-
-.cg-alert__close cg-icon {
-  color: inherit;
-}
-
-.cg-alert__close:hover {
-  opacity: 0.9;
-}
-
-.cg-alert__close:focus-visible {
-  outline: var(--cg-border-width-thick) solid var(--cg-color-border-focus);
-  outline-offset: var(--cg-space-0);
 }
 
 /* Accent bar */
@@ -192,18 +164,5 @@
   top: var(--cg-space-0);
   bottom: var(--cg-space-0);
   width: var(--cg-border-width-heavy);
-  background: var(--cg-palette-neutral-400);
-}
-
-/* Type-specific accent colors */
-.cg-alert--success .cg-alert__accent {
-  background: var(--cg-palette-blue-600);
-}
-
-.cg-alert--warning .cg-alert__accent {
-  background: var(--cg-palette-amber-600);
-}
-
-.cg-alert--error .cg-alert__accent {
-  background: var(--cg-palette-red-500);
+  background-color: var(--_accent-bg);
 }
