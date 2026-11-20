@@ -48,7 +48,7 @@ src/stories/<name>.stories.ts
 Use src/components/breadcrumb/ and src/stories/breadcrumb.stories.ts as the reference for structure and style.
 
 Rules
-TypeScript only, plain Web Components. No React, Lit or other libraries. Do not add dependencies.
+**TypeScript only, plain Web Components.** No React or Lit inside components, and do not add dependencies. Stories may use `html` from `lit`, which is already installed for Storybook.
 Tag names come from the Figma component name, lowercase with hyphens (for example breadcrumb-item). Every tag must contain a hyphen. Tell the owner your tag names so two components never define the same tag.
 Match Figma exactly. Use Figma's property names, variant values and defaults. Build every variant and state that exists in Figma, and nothing that is not.
 Tokens only. Use var(--cg-...) variables from tokens/tokens.css. The variable name is the Figma variable path with / replaced by - and the --cg- prefix (color/text/default becomes --cg-color-text-default). No hex values, no hardcoded px values, no --cg-palette-* variables.

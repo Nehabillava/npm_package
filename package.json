@@ -1,19 +1,49 @@
 {
-  "name": "npm_package",
-  "version": "1.0.0",
+  "name": "@neha_ub/cg-ui",
+  "version": "0.1.0",
+  "description": "CG UI Kit: framework-free Web Components built with TypeScript",
   "type": "module",
-  "main": "index.js",
+  "license": "MIT",
+  "author": "neha",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./text.css": "./dist/text.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nehabillava/npm_package.git"
+  },
+  "keywords": [
+    "web-components",
+    "ui-kit",
+    "design-system",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "tokens": "node build-token.js",
-    "icons": "node build-icons.js"
+    "icons": "node build-icons.js",
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node copy-tokens.js",
+    "prepublishOnly": "npm run build"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
     "@storybook/addon-a11y": "^10.6.7",

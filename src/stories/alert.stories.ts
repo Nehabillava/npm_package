@@ -18,7 +18,7 @@ interface AlertStoryArgs {
 }
 
 const meta: Meta<AlertStoryArgs> = {
-  title: 'Components/Alert',
+  title: 'CocoGrid/Alert',
   component: 'alert-box',
   tags: ['autodocs'],
   argTypes: {
